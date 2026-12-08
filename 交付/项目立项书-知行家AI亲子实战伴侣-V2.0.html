@@ -1,0 +1,1668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目立项书 V2.0：面向 9–18 岁家庭的「知行家 · AI 亲子实战伴侣」</title>
+  <style>
+    :root {
+      --bg-canvas: #EAE5DC;
+      --paper: #FFFFFF;
+      --surface-warm: #FAF8F4;
+      --surface-tint: #F3EFE7;
+      --ink: #1A241E;
+      --ink-sec: #4A5750;
+      --ink-muted: #7A867E;
+      --line: #E3DDD2;
+      --line-strong: #CCC3B4;
+
+      --forest: #1B4332;
+      --forest-mid: #2D6A4F;
+      --forest-soft: #E8F2EC;
+      --forest-border: #BBD8C8;
+
+      --terra: #C85A32;
+      --terra-soft: #FDF0EA;
+      --terra-border: #F0C9B8;
+
+      --gold: #A6761E;
+      --gold-soft: #FBF5E6;
+      --gold-border: #E8D2A0;
+
+      --wx: #07A855;
+      --wx-soft: #E6F7EE;
+
+      --danger: #B93838;
+      --danger-soft: #FDF2F2;
+
+      --font: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 12.5px;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* 屏幕顶部悬浮导航与一键导出 PDF 控制栏 */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 28px;
+      background: rgba(26, 36, 30, 0.94);
+      backdrop-filter: blur(12px);
+      color: #FFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .toolbar-badge {
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      background: rgba(200, 90, 50, 0.9);
+      color: #FFF;
+    }
+
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .toolbar-nav a {
+      color: rgba(255, 255, 255, 0.76);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .toolbar-nav a:hover {
+      color: #FFF;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-export {
+      cursor: pointer;
+      border: none;
+      padding: 7px 15px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #D96B43, #C05028);
+      color: #FFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 12px rgba(200, 90, 50, 0.35);
+      white-space: nowrap;
+    }
+
+    .btn-export:hover {
+      filter: brightness(1.06);
+    }
+
+    /* 页面容器：屏幕阅读如精致杂志画册，打印输出即严格 1:1 标准 A4 页 */
+    .deck-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      padding: 28px 16px 56px;
+    }
+
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--paper);
+      box-shadow: 0 14px 40px rgba(26, 36, 30, 0.12);
+      border-radius: 4px;
+      padding: 12.5mm 14.5mm 11mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-content {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    /* 页眉与页脚 */
+    .page-running-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--forest);
+      margin-bottom: 2px;
+    }
+
+    .head-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .head-chap {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    /* 章节主标题区 */
+    .sec-header {
+      margin-bottom: 1px;
+    }
+
+    .sec-num {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--terra);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1px;
+    }
+
+    .sec-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+    }
+
+    .sec-lead {
+      margin-top: 4px;
+      padding: 7px 11px;
+      background: var(--surface-warm);
+      border-left: 3.5px solid var(--forest);
+      border-radius: 0 7px 7px 0;
+      font-size: 11.5px;
+      color: var(--ink-sec);
+      line-height: 1.5;
+    }
+
+    .sec-lead strong {
+      color: var(--ink);
+    }
+
+    /* 封面专属头部 */
+    .cover-hero {
+      background: linear-gradient(135deg, #163728 0%, #23533D 62%, #2B6349 100%);
+      color: #FFF;
+      border-radius: 12px;
+      padding: 18px 20px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-hero::after {
+      content: "";
+      position: absolute;
+      right: -35px;
+      top: -35px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217,107,67,0.28) 0%, rgba(217,107,67,0) 70%);
+      pointer-events: none;
+    }
+
+    .cover-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F4C98E;
+      margin-bottom: 6px;
+    }
+
+    .cover-title {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.26;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .cover-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.86);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* 核心指标矩阵 */
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .kpi-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+
+    .kpi-box.highlight-forest {
+      background: var(--forest-soft);
+      border-color: var(--forest-border);
+    }
+
+    .kpi-box.highlight-terra {
+      background: var(--terra-soft);
+      border-color: var(--terra-border);
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-sec);
+    }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--forest);
+      line-height: 1.2;
+      margin: 3px 0 2px;
+    }
+
+    .kpi-box.highlight-terra .kpi-val {
+      color: var(--terra);
+    }
+
+    .kpi-desc {
+      font-size: 10px;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+
+    /* 栅格与卡片组件 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .card {
+      background: #FFF;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .card.warm {
+      background: var(--surface-warm);
+    }
+
+    .card.forest {
+      background: var(--forest-soft);
+      border-color: var(--forest-border);
+    }
+
+    .card.terra {
+      background: var(--terra-soft);
+      border-color: var(--terra-border);
+    }
+
+    .card.gold {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .card.danger {
+      background: var(--danger-soft);
+      border-color: #F2C4C4;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card p, .card li {
+      font-size: 11px;
+      color: var(--ink-sec);
+      line-height: 1.5;
+    }
+
+    .card ul {
+      padding-left: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 7px;
+      border-radius: 99px;
+      font-size: 9.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag.forest { background: var(--forest-soft); color: var(--forest); border: 1px solid var(--forest-border); }
+    .tag.terra { background: var(--terra-soft); color: var(--terra); border: 1px solid var(--terra-border); }
+    .tag.gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .tag.wx { background: var(--wx-soft); color: var(--wx); }
+    .tag.danger { background: #FEE2E2; color: var(--danger); }
+
+    /* 高品位表格 */
+    .pro-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .pro-table th {
+      background: var(--forest);
+      color: #FFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 6.5px 9px;
+      font-size: 10.5px;
+    }
+
+    .pro-table td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-sec);
+      vertical-align: top;
+      line-height: 1.44;
+    }
+
+    .pro-table tr:nth-child(even) td {
+      background: #FCFBF8;
+    }
+
+    .pro-table tr.row-em td {
+      background: var(--forest-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .pro-table tr.row-terra td {
+      background: var(--terra-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .pro-table td strong {
+      color: var(--ink);
+    }
+
+    /* 图表外框 */
+    .viz-frame {
+      background: var(--surface-warm);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .viz-caption {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--forest);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .viz-caption span.sub {
+      font-weight: 500;
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* 打印与导出 PDF 精确控制 */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #FFF;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .deck-container {
+        padding: 0;
+        gap: 0;
+      }
+      .a4-page {
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    @media screen and (max-width: 740px) {
+      .a4-page {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding: 16px;
+      }
+      .kpi-grid-4, .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .toolbar-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 屏幕顶部导览与一键导出 PDF 栏（打印时自动隐藏） -->
+  <header class="screen-toolbar no-print">
+    <div class="toolbar-brand">
+      <span>知行家 · AI 亲子实战伴侣</span>
+      <span class="toolbar-badge">项目立项书 V2.0 定稿可视化版</span>
+    </div>
+    <nav class="toolbar-nav">
+      <a href="#p1">01 立项摘要</a>
+      <a href="#p2">02 市场与重构</a>
+      <a href="#p3">03 母子协同结算</a>
+      <a href="#p4">04 双端与实战产品</a>
+      <a href="#p5">05 孩子端与安全红线</a>
+      <a href="#p6">06 商业与UE精算</a>
+      <a href="#p7">07 三年营收预测</a>
+      <a href="#p8">08 路线图与风控</a>
+    </nav>
+    <button class="btn-export" onclick="window.print()">
+      🖨️ 一键导出 / 打印高清 PDF (8页 A4)
+    </button>
+  </header>
+
+  <main class="deck-container">
+
+    <!-- ==================== PAGE 1：封面与立项摘要 ==================== -->
+    <section class="a4-page" id="p1">
+      <div class="page-content">
+        <div class="cover-hero">
+          <div class="cover-eyebrow">
+            <span>PROJECT PROPOSAL V2.0</span>
+            <span>·</span>
+            <span>兴智教育战略孵化独立新公司（NewCo）</span>
+          </div>
+          <h1 class="cover-title">面向 9–18 岁家庭的「知行家 · AI 亲子实战伴侣」</h1>
+          <div class="cover-sub">
+            <span><strong>核心命题：</strong>从“单次课程销售交付”跃迁至“AI 驱动的家庭全生命周期成长服务平台”</span>
+            <span><strong>载体架构：</strong>微信端核心体验与支付闭环 + 原生 App 深度语音陪练</span>
+          </div>
+        </div>
+
+        <!-- 4 大核心量化北极星指标 -->
+        <div class="kpi-grid-4">
+          <div class="kpi-box highlight-forest">
+            <div class="kpi-label">黄金覆盖年龄带</div>
+            <div class="kpi-val">9–18 岁</div>
+            <div class="kpi-desc">家长端全覆盖前青春期至青春期；二期孩子端严限 12 岁+</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">亲民会员订阅锚点</div>
+            <div class="kpi-val">¥365<span style="font-size:12px;font-weight:600;"> /年</span></div>
+            <div class="kpi-desc">1元/天·爸妈双账号同享；微信0.6%支付闭环规避苹果税</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">单客综合服务毛利率</div>
+            <div class="kpi-val">80.8%</div>
+            <div class="kpi-desc">实时语音连麦锁死12次/月算力上限；含1次危机真人兜底</div>
+          </div>
+          <div class="kpi-box highlight-terra">
+            <div class="kpi-label">基准三年累计总营收</div>
+            <div class="kpi-val">¥4,274<span style="font-size:12px;font-weight:700;"> 万</span></div>
+            <div class="kpi-desc">首年Q2单季现金流转正；反哺母体净现金 +¥1,516万</div>
+          </div>
+        </div>
+
+        <!-- 一、立项核心三问 -->
+        <div class="sec-header">
+          <span class="sec-num">01 / EXECUTIVE SUMMARY</span>
+          <h2 class="sec-title">立项核心主张：为什么做、做什么、创造什么商业价值？</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card warm">
+            <div class="card-title">
+              <span>01 · 解决什么真痛点？</span>
+              <span class="tag terra">知行断层</span>
+            </div>
+            <p>打破传统家庭教育网课<strong>“听懂无数道理、回家一聊就崩”</strong>的知行断层；化解突发冲突中的“父母施压、孩子锁门拒聊”，以及中国家庭普遍的<strong>“夫妻教育不一致（一方温和、一方吼叫破功）”</strong>内耗僵局。</p>
+          </div>
+          <div class="card forest">
+            <div class="card-title">
+              <span>02 · 产品核心形态是什么？</span>
+              <span class="tag forest">双端双入口</span>
+            </div>
+            <p><strong>微信端零折损转化与收款 + 原生 App 深度留存。</strong>一期家长端独立交付完整价值（突发冲突急救 + 行前 AI 拟真陪练 + 30秒复盘 + 伴侣共识卡）；二期引入 12 岁+去管教化树洞与授权表达翻译官。</p>
+          </div>
+          <div class="card gold">
+            <div class="card-title">
+              <span>03 · 商业与战略价值？</span>
+              <span class="tag gold">高毛利飞轮</span>
+            </div>
+            <p>以 <strong>¥365/年</strong> 率先激活兴智约 97% 未充分转化的沉没线索池，跑通高毛利 ARR 订阅底盘；再通过 <strong>18% CPS 分成</strong> 自然衔接《明心营》《传承营》《幸福营》与真人个案，实现母子公司双赢增收。</p>
+          </div>
+        </div>
+
+        <!-- 可视化架构图 1：从漏斗流失到生命周期飞轮 -->
+        <div class="viz-frame">
+          <div class="viz-caption">
+            <span>图 1-1 · 商业模式代际跃迁：从“单次卖课漏斗（97%线索流失）”到“AI 家庭全生命周期经营飞轮”</span>
+            <span class="sub">盘活母公司前端获客沉没资产</span>
+          </div>
+          <svg viewBox="0 0 760 186" xmlns="http://www.w3.org/2000/svg">
+            <!-- 左框：过去单次漏斗 -->
+            <rect x="6" y="8" width="330" height="170" rx="10" fill="#FFFFFF" stroke="#E0D9CC"/>
+            <text x="20" y="30" font-size="12" font-weight="800" fill="#7A3E26">过去：单次课程销售漏斗（高流失痛点）</text>
+            <rect x="24" y="44" width="294" height="28" rx="6" fill="#F4EFE6"/>
+            <text x="171" y="62" font-size="11" font-weight="700" fill="#333" text-anchor="middle">前端投放获客（单客成本 CAC ¥200–¥300）</text>
+            <path d="M171 74 L171 84" stroke="#999" stroke-width="1.5"/>
+            <rect x="58" y="85" width="226" height="26" rx="6" fill="#F4EFE6"/>
+            <text x="171" y="102" font-size="10.5" font-weight="600" fill="#444" text-anchor="middle">低价引流体验课 → 人工销售逼单高价课</text>
+            <!-- 分流：3% vs 97% -->
+            <rect x="24" y="125" width="118" height="40" rx="6" fill="#E8F2EC" stroke="#BBD8C8"/>
+            <text x="83" y="143" font-size="10.5" font-weight="700" fill="#1B4332" text-anchor="middle">约 3% 成交高阶课</text>
+            <text x="83" y="157" font-size="9.5" fill="#4A5750" text-anchor="middle">人力交付受限·复购低</text>
+            <rect x="154" y="125" width="164" height="40" rx="6" fill="#FDF2F2" stroke="#F0C2C2"/>
+            <text x="236" y="143" font-size="10.8" font-weight="800" fill="#B93838" text-anchor="middle">约 97% 未转化彻底沉没</text>
+            <text x="236" y="157" font-size="9.5" fill="#8A3A3A" text-anchor="middle">缺乏持续载体·前端投入浪费</text>
+
+            <!-- 中间跃迁箭头 -->
+            <path d="M346 93 L384 93" stroke="#C85A32" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="384,88 395,93 384,98" fill="#C85A32"/>
+            <text x="370" y="80" font-size="10" font-weight="800" fill="#C85A32" text-anchor="middle">NewCo</text>
+            <text x="370" y="111" font-size="9.5" font-weight="700" fill="#C85A32" text-anchor="middle">AI重构</text>
+
+            <!-- 右框：未来飞轮 -->
+            <rect x="402" y="8" width="352" height="170" rx="10" fill="#F4F9F6" stroke="#A6CEB6" stroke-width="1.5"/>
+            <text x="418" y="30" font-size="12" font-weight="800" fill="#1B4332">未来：「知行家」AI 驱动全生命周期飞轮</text>
+
+            <rect x="418" y="43" width="154" height="52" rx="8" fill="#FFFFFF" stroke="#BBD8C8"/>
+            <text x="495" y="62" font-size="10.8" font-weight="800" fill="#1B4332" text-anchor="middle">① 微信端急救与支付闭环</text>
+            <text x="495" y="77" font-size="9.5" fill="#4A5750" text-anchor="middle">盘活沉没池 · ¥365年卡</text>
+            <text x="495" y="89" font-size="9" fill="#07A855" font-weight="700" text-anchor="middle">0.6%渠道费 · 零下载折损</text>
+
+            <rect x="586" y="43" width="154" height="52" rx="8" fill="#FFFFFF" stroke="#BBD8C8"/>
+            <text x="663" y="62" font-size="10.8" font-weight="800" fill="#1B4332" text-anchor="middle">② 原生App高频实战陪伴</text>
+            <text x="663" y="77" font-size="9.5" fill="#4A5750" text-anchor="middle">拟真陪练12次/月 + 30秒复盘</text>
+            <text x="663" y="89" font-size="9" fill="#C85A32" font-weight="700" text-anchor="middle">伴侣共识卡 · 关系温度周报</text>
+
+            <rect x="586" y="112" width="154" height="52" rx="8" fill="#FFFFFF" stroke="#F0C9B8"/>
+            <text x="663" y="131" font-size="10.8" font-weight="800" fill="#C85A32" text-anchor="middle">③ 按需进阶反哺母体</text>
+            <text x="663" y="146" font-size="9.5" fill="#4A5750" text-anchor="middle">3%-5%转明心/传承/幸福营</text>
+            <text x="663" y="158" font-size="9" fill="#A6761E" font-weight="700" text-anchor="middle">18% CPS分成 + 危机导师兜底</text>
+
+            <rect x="418" y="112" width="154" height="52" rx="8" fill="#FFFFFF" stroke="#BBD8C8"/>
+            <text x="495" y="131" font-size="10.8" font-weight="800" fill="#1B4332" text-anchor="middle">④ 零CAC续费与口碑裂变</text>
+            <text x="495" y="146" font-size="9.5" fill="#4A5750" text-anchor="middle">目标续费率42% + 12岁+树洞</text>
+            <text x="495" y="158" font-size="9" fill="#1B4332" font-weight="700" text-anchor="middle">沉淀9-18岁长期数据壁垒</text>
+
+            <!-- 飞轮小箭头 -->
+            <path d="M573 69 L584 69" stroke="#2D6A4F" stroke-width="1.8"/>
+            <path d="M663 96 L663 110" stroke="#2D6A4F" stroke-width="1.8"/>
+            <path d="M584 138 L573 138" stroke="#2D6A4F" stroke-width="1.8"/>
+            <path d="M495 110 L495 96" stroke="#2D6A4F" stroke-width="1.8"/>
+          </svg>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>兴智教育战略孵化项目 · 「知行家」AI 亲子实战伴侣立项书（V2.0 定稿版）</span>
+        <span>Page 1 of 8</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 2：市场窗口、竞品破局与旧版“小馨”重构 ==================== -->
+    <section class="a4-page" id="p2">
+      <div class="page-content">
+        <div class="page-running-head">
+          <span class="head-kicker">02 · MARKET OPPORTUNITY & LEGACY UPGRADE</span>
+          <span class="head-chap">市场时代窗口、竞品生态位与现有“小馨”代际重构</span>
+        </div>
+
+        <div class="sec-header">
+          <h2 class="sec-title">为什么是现在：抓住 9–18 岁黄金刚需带与 AI 实战教练代际红利</h2>
+          <div class="sec-lead">
+            <strong>年龄切口决策：</strong>将家长端服务范围确立为 <strong>9–18 岁（小学高年级前青春期 + 初高中青春期）</strong>，完整承接母公司未转化存量池中大量 9–11 岁自主萌芽期冲突家庭；二期独立孩子端则严格限定 <strong>12–18 岁</strong>。
+          </div>
+        </div>
+
+        <!-- 图 2-1：9-18岁冲突演进 + 竞品象限图双联 -->
+        <div class="grid-2">
+          <div class="viz-frame">
+            <div class="viz-caption">
+              <span>图 2-1 · 9–18 岁家庭高焦虑痛点演进带</span>
+              <span class="sub">长达 9 年的持续订阅生命周期</span>
+            </div>
+            <svg viewBox="0 0 340 175" xmlns="http://www.w3.org/2000/svg">
+              <!-- 三阶段阶梯卡片 -->
+              <rect x="8" y="10" width="324" height="46" rx="7" fill="#FFF" stroke="#E2D9C8"/>
+              <rect x="8" y="10" width="76" height="46" rx="7" fill="#FBF5E6"/>
+              <text x="46" y="30" font-size="11" font-weight="800" fill="#A6761E" text-anchor="middle">9–11 岁</text>
+              <text x="46" y="45" font-size="9.5" fill="#A6761E" text-anchor="middle">前青春期</text>
+              <text x="96" y="27" font-size="10.5" font-weight="700" fill="#1A241E">自主意识觉醒 · 盯作业对抗初发</text>
+              <text x="96" y="44" font-size="9.5" fill="#555">催作业磨蹭到深夜、嫌父母唠叨顶嘴（家长单端闭环）</text>
+
+              <rect x="8" y="64" width="324" height="48" rx="7" fill="#FFF" stroke="#F0C9B8"/>
+              <rect x="8" y="64" width="76" height="48" rx="7" fill="#FDF0EA"/>
+              <text x="46" y="85" font-size="11" font-weight="800" fill="#C85A32" text-anchor="middle">12–15 岁</text>
+              <text x="46" y="100" font-size="9.5" fill="#C85A32" text-anchor="middle">叛逆爆发期</text>
+              <text x="96" y="82" font-size="10.5" font-weight="700" fill="#C85A32">手机沉迷 · 锁门拒聊 · 夫妻育儿冲突</text>
+              <text x="96" y="99" font-size="9.5" fill="#555">付费意愿顶峰；家长实战陪练 + 12岁+回声岛树洞协同</text>
+
+              <rect x="8" y="120" width="324" height="46" rx="7" fill="#FFF" stroke="#BBD8C8"/>
+              <rect x="8" y="120" width="76" height="46" rx="7" fill="#E8F2EC"/>
+              <text x="46" y="140" font-size="11" font-weight="800" fill="#1B4332" text-anchor="middle">16–18 岁</text>
+              <text x="46" y="155" font-size="9.5" fill="#1B4332" text-anchor="middle">高压冲刺期</text>
+              <text x="96" y="138" font-size="10.5" font-weight="700" fill="#1B4332">学业高压厌学 · 情绪危机防护</text>
+              <text x="96" y="154" font-size="9.5" fill="#555">AI日常情绪减压陪伴 + 真人导师危机红线兜底</text>
+            </svg>
+          </div>
+
+          <div class="viz-frame">
+            <div class="viz-caption">
+              <span>图 2-2 · 市场竞争生态位破局象限</span>
+              <span class="sub">兼顾专业体系与日常高频平价可及</span>
+            </div>
+            <svg viewBox="0 0 340 175" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="6" width="324" height="162" rx="8" fill="#FFF"/>
+              <!-- 坐标轴 -->
+              <line x1="36" y1="88" x2="318" y2="88" stroke="#CBD5E1" stroke-width="1.2"/>
+              <line x1="175" y1="16" x2="175" y2="156" stroke="#CBD5E1" stroke-width="1.2"/>
+              <text x="175" y="14" font-size="9" font-weight="700" fill="#4A5750" text-anchor="middle">▲ 家庭教育专业方法论与关系修复深度</text>
+              <text x="320" y="84" font-size="9" font-weight="700" fill="#4A5750" text-anchor="end">日常高频陪伴与平价可及 ▶</text>
+
+              <!-- 左上：1对1心理咨询 -->
+              <circle cx="95" cy="44" r="6" fill="#94A3B8"/>
+              <text x="95" y="60" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">线下1v1咨询师</text>
+              <text x="95" y="72" font-size="8.5" fill="#64748B" text-anchor="middle">¥800+/次·极低频难及</text>
+
+              <!-- 左下：传统网课/旧小程序 -->
+              <circle cx="95" cy="122" r="6" fill="#94A3B8"/>
+              <text x="95" y="138" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">传统录播课/打卡小程序</text>
+              <text x="95" y="150" font-size="8.5" fill="#64748B" text-anchor="middle">重灌输轻实战·机械打卡</text>
+
+              <!-- 右下：通用AI与纯树洞 -->
+              <circle cx="252" cy="122" r="6" fill="#E09F7D"/>
+              <text x="252" y="138" font-size="9.5" font-weight="700" fill="#7C3A16" text-anchor="middle">豆包/通用AI · 青少年树洞</text>
+              <text x="252" y="150" font-size="8.5" fill="#8C583A" text-anchor="middle">无家庭档案·盲目顺从·无兜底</text>
+
+              <!-- 右上：知行家黄金位 -->
+              <rect x="188" y="22" width="132" height="54" rx="8" fill="#1B4332"/>
+              <circle cx="202" cy="36" r="4.5" fill="#F4C98E"/>
+              <text x="212" y="40" font-size="10.5" font-weight="800" fill="#FFF">知行家 (¥365/年)</text>
+              <text x="196" y="55" font-size="8.8" fill="#D8F3DC">兴智状态机 + 长期家庭记忆</text>
+              <text x="196" y="68" font-size="8.8" fill="#F4C98E">实战复盘闭环 + 真人危机接管</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 旧版“小馨”小程序五大病灶诊断与代际重构表 -->
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
+            <span>表 2-1 · 现有“小馨”小程序产品遗产诊断与「知行家 V2.0」五大代际重构</span>
+            <span class="tag forest">基于现有 App/小程序截图深度复盘</span>
+          </div>
+          <table class="pro-table">
+            <thead>
+              <tr>
+                <th style="width:15%;">核心体验维度</th>
+                <th style="width:41%;">现有“小馨”小程序暴露的瓶颈（旧版现状）</th>
+                <th style="width:44%;">「知行家 V2.0」破局重构方案（新产品设计）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 信息架构</strong></td>
+                <td><span class="tag danger">拼盘割裂</span> 小馨/学堂/成长/我的四 Tab 互不相通；首屏半屏 3D 客服数字人每次固定问“今天相处的怎么样”，无上下文延续感。</td>
+                <td><span class="tag forest">对话即行动</span> 取消割裂商城感，首屏记忆迎宾并呈现当前跟进冲突卡；<strong>突发冲突急救 + 行前拟真陪练</strong>双入口汇流至同一家庭档案。</td>
+              </tr>
+              <tr>
+                <td><strong>2. 行动与跟进</strong></td>
+                <td><span class="tag danger">机械打卡</span> 成长页仅静态模板《给孩子适当放手》配冰冷<code>[打卡]</code>按钮，做砸了无处倾诉，毫无即时反馈与策略微调。</td>
+                <td><span class="tag forest">极简复盘闭环</span> 严禁破坏信任的现场偷录；改用<strong>30秒语音吐槽 / 聊天截图脱敏 / 状态三选一</strong>回传，AI 先共情接住挫败感再动态调优。</td>
+              </tr>
+              <tr>
+                <td><strong>3. 课程交付形态</strong></td>
+                <td><span class="tag danger">货架堆砌</span> 学堂挂 341 分钟《家庭教育21问》长视频与直播卖课列表，家长吵完架焦虑万分时根本看不进去。</td>
+                <td><span class="tag forest">2分钟微胶囊</span> 将大课拆解为 2–3 分钟情境急救锦囊，仅在复盘识别到具体卡点时按需精准喂给家长，即学即用。</td>
+              </tr>
+              <tr>
+                <td><strong>4. 反馈与家庭协同</strong></td>
+                <td><span class="tag danger">考核负反馈</span> 个人中心大字展示 <code>0%进度 | 0天打卡</code> 制造愧疚感；且仅单家长视角，忽略“夫妻理念冲突”高频痛点。</td>
+                <td><span class="tag forest">温度周报+共育</span> 升级为<strong>《家庭关系温度周报(68°C↗)》</strong>看见微小改善；新增<strong>双家长共享档案与一键微信转发《伴侣统一战线卡》</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>5. 定价与算力控本</strong></td>
+                <td><span class="tag danger">高门槛计次</span> 定价 <strong>¥980/年</strong> 且限制 <code>对话300轮/月 | 演练20次/月</code>，未体验核心价值前付费阻力极大且有计次焦虑。</td>
+                <td><span class="tag wx">¥365 微信闭环</span> 降至 <strong>¥365/年（辅以¥9.9急救卡）</strong>；<strong>文字与异步语音复盘全年不限次</strong>，仅对高算力实时语音连麦设 <strong>12次/月</strong> 合理上限。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>兴智教育战略孵化项目 · 「知行家」AI 亲子实战伴侣立项书（V2.0 定稿版）</span>
+        <span>Page 2 of 8</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 3：战略契合、孵化优势与母子公司协同规则 ==================== -->
+    <section class="a4-page" id="p3">
+      <div class="page-content">
+        <div class="page-running-head">
+          <span class="head-kicker">03 · STRATEGIC SYNERGY & GOVERNANCE</span>
+          <span class="head-chap">母公司战略承接、独立孵化优势与母子公司透明结算机制</span>
+        </div>
+
+        <div class="sec-header">
+          <h2 class="sec-title">战略契合与治理规则：背靠兴智三大资产，用清晰结算消除内耗</h2>
+          <div class="sec-lead">
+            直接落地兴智母公司“3+1 必赢之战”中的<strong>「365 客户运营项目」</strong>与<strong>「产品体系优化升级」</strong>，并严格匹配<strong>「业务单元全面预算、损益透明可归因」</strong>的集团经营管理要求。
+          </div>
+        </div>
+
+        <!-- 三大第一天不公平优势 -->
+        <div class="grid-3">
+          <div class="card forest">
+            <div class="card-title">
+              <span>1. 冷启动沉没流量红利</span>
+              <span class="tag forest">跨越死亡谷</span>
+            </div>
+            <p>母公司前端营销与体验课沉淀了庞大的高意向家庭资产。上线首日即可面向 14–30 天未成交高价课的精准 9–18 岁家庭池验证转化，免去纯创业公司昂贵的冷启动买量试错。</p>
+          </div>
+          <div class="card warm">
+            <div class="card-title">
+              <span>2. 实战专业知识底座</span>
+              <span class="tag gold">护城河壁垒</span>
+            </div>
+            <p>直接继承并重构兴智多年打磨的《明心营》《传承营》《幸福营》《家庭教育 21 问》及上千名导师真实个案库，提炼为经过专业审核的冲突状态机 SOP，绝非通用模型空洞套壳。</p>
+          </div>
+          <div class="card terra">
+            <div class="card-title">
+              <span>3. 真人导师危机安全网</span>
+              <span class="tag terra">合规闭环</span>
+            </div>
+            <p>青春期涉及严重厌学、抑郁与自伤等高危场景，纯 AI 公司无力承接且合规风险极高；背靠兴智成熟持证导师团队，构建<strong>“AI日常陪伴 + 危机红线无缝转真人”</strong>完整闭环。</p>
+          </div>
+        </div>
+
+        <!-- 图 3-1：母子公司双向赋能与资金/流量结算架构图 -->
+        <div class="viz-frame">
+          <div class="viz-caption">
+            <span>图 3-1 · 母子公司（兴智母体 ↔ 孵化新公司 NewCo）流量划拨、服务协同与透明财务结算闭环</span>
+            <span class="sub">彻底消除销售抢客博弈与人工兜底成本悬空</span>
+          </div>
+          <svg viewBox="0 0 760 218" xmlns="http://www.w3.org/2000/svg">
+            <!-- 左：兴智母公司 -->
+            <rect x="12" y="18" width="215" height="182" rx="11" fill="#1B4332"/>
+            <text x="119" y="44" font-size="13" font-weight="800" fill="#FFF" text-anchor="middle">兴智教育母公司</text>
+            <text x="119" y="61" font-size="9.5" fill="#B7E4C7" text-anchor="middle">（流量源头 · 教研底座 · 高阶交付）</text>
+            <rect x="26" y="75" width="187" height="32" rx="6" fill="rgba(255,255,255,0.12)"/>
+            <text x="119" y="95" font-size="10.2" font-weight="700" fill="#FFF" text-anchor="middle">① 前端引流未转化私域线索池</text>
+            <rect x="26" y="114" width="187" height="32" rx="6" fill="rgba(255,255,255,0.12)"/>
+            <text x="119" y="134" font-size="10.2" font-weight="700" fill="#FFF" text-anchor="middle">② 明心/传承/幸福营高阶课交付</text>
+            <rect x="26" y="153" width="187" height="32" rx="6" fill="rgba(255,255,255,0.12)"/>
+            <text x="119" y="173" font-size="10.2" font-weight="700" fill="#FFF" text-anchor="middle">③ 专业真人导师团队危机接管</text>
+
+            <!-- 右：孵化新公司 NewCo -->
+            <rect x="533" y="18" width="215" height="182" rx="11" fill="#FFF" stroke="#1B4332" stroke-width="2"/>
+            <text x="640" y="44" font-size="13" font-weight="800" fill="#1B4332" text-anchor="middle">孵化新公司（NewCo）</text>
+            <text x="640" y="61" font-size="9.5" fill="#4A5750" text-anchor="middle">「知行家」AI 亲子实战平台 · 独立损益</text>
+            <rect x="547" y="75" width="187" height="32" rx="6" fill="#E8F2EC"/>
+            <text x="640" y="95" font-size="10.2" font-weight="700" fill="#1B4332" text-anchor="middle">微信端急救闭环 · ¥365年卡ARR</text>
+            <rect x="547" y="114" width="187" height="32" rx="6" fill="#FDF0EA"/>
+            <text x="640" y="134" font-size="10.2" font-weight="700" fill="#C85A32" text-anchor="middle">AI复盘培育高意向 · 诊断摘要同步</text>
+            <rect x="547" y="153" width="187" height="32" rx="6" fill="#FBF5E6"/>
+            <text x="640" y="173" font-size="10.2" font-weight="700" fill="#A6761E" text-anchor="middle">高敏危机毫秒熔断 · 首单免费救援</text>
+
+            <!-- 中间三条双向结算通道 -->
+            <!-- 通道 1：存量划拨与¥18补贴 -->
+            <rect x="248" y="22" width="264" height="52" rx="8" fill="#FFFFFF" stroke="#BBD8C8"/>
+            <text x="380" y="40" font-size="10.5" font-weight="800" fill="#1B4332" text-anchor="middle">规则一：14–30天未成交沉没线索自动划拨 ▶</text>
+            <text x="380" y="56" font-size="9.8" font-weight="700" fill="#07A855" text-anchor="middle">◀ 每成交1单¥365，NewCo向母体原私域补贴 ¥18/单</text>
+            <text x="380" y="68" font-size="8.8" fill="#666" text-anchor="middle">（后续进阶优先派回原销售顾问跟单，前端零抵触）</text>
+
+            <!-- 通道 2：高阶课 CPS 18% 分成 -->
+            <rect x="248" y="83" width="264" height="52" rx="8" fill="#FFFFFF" stroke="#F0C9B8"/>
+            <text x="380" y="101" font-size="10.5" font-weight="800" fill="#C85A32" text-anchor="middle">◀ 规则二：输送3%–5%高意向会员进阶营课</text>
+            <text x="380" y="117" font-size="9.8" font-weight="700" fill="#A6761E" text-anchor="middle">母体成交交付后，按净收向 NewCo 结算 18% CPS ▶</text>
+            <text x="380" y="129" font-size="8.8" fill="#666" text-anchor="middle">（母体零新增买量净得 82% 课收；严禁情绪崩溃期强推课）</text>
+
+            <!-- 通道 3：危机导师兜底结算 -->
+            <rect x="248" y="144" width="264" height="52" rx="8" fill="#FFFFFF" stroke="#E8D2A0"/>
+            <text x="380" y="162" font-size="10.5" font-weight="800" fill="#7C3A16" text-anchor="middle">规则三：会员享每年1次30分钟免费危机导师连线</text>
+            <text x="380" y="178" font-size="9.8" font-weight="700" fill="#B93838" text-anchor="middle">◀ NewCo 按 ¥180/次 内部成本价向母体导师部月结</text>
+            <text x="380" y="190" font-size="8.8" fill="#666" text-anchor="middle">（UE中显性计提 ¥14/年准备金，既护伦理口碑又防滥用）</text>
+          </svg>
+        </div>
+
+        <!-- 治理红线摘要表 -->
+        <table class="pro-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">协同治理维度</th>
+              <th style="width:42%;">立项锁定执行标准</th>
+              <th style="width:36%;">解决的组织与经营隐患</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>存量线索划拨标准</strong></td>
+              <td>体验课结课满 <strong>14–30 天未成交高阶课</strong>的 9–18 岁家庭自动入池；成交补贴原私域 <strong>¥15–¥20/单</strong>（基准 ¥18）。</td>
+              <td>防止母公司前端销售捂盘惜售，将死线索变为现金流与二次孵化池。</td>
+            </tr>
+            <tr>
+              <td><strong>商业化推课克制红线</strong></td>
+              <td><strong>情绪崩溃期与危机急救期 100% 严禁推销课程</strong>；仅在连续 ≥3 次复盘暴露深层卡点且情绪平稳时温和匹配。</td>
+              <td>保护 ¥365 会员纯粹陪伴信任感，守住次年 40%+ 续费率生命线。</td>
+            </tr>
+            <tr>
+              <td><strong>危机免费救援边界</strong></td>
+              <td>¥365 会员含<strong>每年 1 次（20–30 分钟）免费真人导师紧急稳态连线</strong>；超出后转付费个案或专科医疗/12356公益指引。</td>
+              <td>避免危机时刻弹付费墙引发公关灾难，同时锁死人工兜底成本上限。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="page-footer">
+        <span>兴智教育战略孵化项目 · 「知行家」AI 亲子实战伴侣立项书（V2.0 定稿版）</span>
+        <span>Page 3 of 8</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 4：双载体协同漏斗与家长端实战架构 ==================== -->
+    <section class="a4-page" id="p4">
+      <div class="page-content">
+        <div class="page-running-head">
+          <span class="head-kicker">04 · DUAL-CARRIER FUNNEL & PARENT PRODUCT</span>
+          <span class="head-chap">双载体协同路径与一期家长端“双入口实战 + 双亲共育”核心设计</span>
+        </div>
+
+        <div class="sec-header">
+          <h2 class="sec-title">产品架构（上）：微信端零折损支付闭环 + 原生 App 拟真陪练升维</h2>
+          <div class="sec-lead">
+            <strong>载体路径关键优化：</strong>放弃“阉割小程序强导 App 下载后再付费”的高损耗路径；改为<strong>微信端直接完成核心急救复盘与 ¥365 签约（0.6% 费率），付费后再一键牵引登录独立原生 App</strong> 解锁深度语音对练与强推送陪伴。
+          </div>
+        </div>
+
+        <!-- 图 4-1：双载体协同转化漏斗优势图 -->
+        <div class="viz-frame">
+          <div class="viz-caption">
+            <span>图 4-1 · 双载体分层协同架构：兼顾私域转化效率、0.6% 超低渠道税与原生 App 深度留存</span>
+            <span class="sub">消除原生 App 算法备案周期对早期商业验证的阻塞</span>
+          </div>
+          <svg viewBox="0 0 760 132" xmlns="http://www.w3.org/2000/svg">
+            <!-- Step 1 -->
+            <rect x="8" y="12" width="166" height="108" rx="9" fill="#FFF" stroke="#D5CEC0"/>
+            <text x="91" y="34" font-size="11" font-weight="800" fill="#1A241E" text-anchor="middle">① 兴智私域 / 社交裂变</text>
+            <text x="91" y="54" font-size="9.5" fill="#555" text-anchor="middle">企微班主任 · 公众号触达</text>
+            <text x="91" y="71" font-size="9.5" fill="#555" text-anchor="middle">《伴侣共识卡》微信转发</text>
+            <rect x="26" y="86" width="130" height="22" rx="5" fill="#F3EFE7"/>
+            <text x="91" y="101" font-size="9.2" font-weight="700" fill="#4A5750" text-anchor="middle">免跳转商店 · 零流失直达</text>
+
+            <polygon points="180,62 192,66 180,70" fill="#07A855"/>
+
+            <!-- Step 2: 微信端 -->
+            <rect x="198" y="12" width="256" height="108" rx="9" fill="#E6F7EE" stroke="#7AD3A4" stroke-width="1.5"/>
+            <text x="326" y="33" font-size="11.5" font-weight="800" fill="#066E38" text-anchor="middle">② 微信端（核心体验 + ¥365支付主场）</text>
+            <text x="326" y="52" font-size="9.8" fill="#1A3A2A" text-anchor="middle">• 突发冲突3分钟急救 + 30秒异步语音/截图复盘</text>
+            <text x="326" y="68" font-size="9.8" fill="#1A3A2A" text-anchor="middle">• 2分钟微知识胶囊 + 伴侣统一战线卡一键转发</text>
+            <rect x="216" y="82" width="220" height="26" rx="6" fill="#07A855"/>
+            <text x="326" y="99" font-size="10" font-weight="800" fill="#FFF" text-anchor="middle">微信支付闭环收款 (费率0.6% · 省30%苹果税)</text>
+
+            <polygon points="460,62 472,66 460,70" fill="#1B4332"/>
+
+            <!-- Step 3: 原生App -->
+            <rect x="478" y="12" width="274" height="108" rx="9" fill="#1B4332"/>
+            <text x="615" y="33" font-size="11.5" font-weight="800" fill="#FFF" text-anchor="middle">③ 独立原生 App（深度留存与双端壁垒）</text>
+            <text x="615" y="52" font-size="9.8" fill="#D8F3DC" text-anchor="middle">• 低延迟全双工 AI 拟真孩子语音陪练 (12次/月)</text>
+            <text x="615" y="68" font-size="9.8" fill="#D8F3DC" text-anchor="middle">• 晚间谈话前系统级温暖强推送 + 关系温度周报</text>
+            <rect x="496" y="82" width="238" height="26" rx="6" fill="rgba(255,255,255,0.15)"/>
+            <text x="615" y="99" font-size="10" font-weight="700" fill="#F4C98E" text-anchor="middle">二期承载 12岁+「回声岛」独立隐私空间</text>
+          </svg>
+        </div>
+
+        <!-- 模块一 & 模块二：家长端核心闭环与界面视觉卡片示意 -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>入口 A · 突发冲突急救（承接 80% 遭遇战）</span>
+              <span class="tag terra">当下灭火</span>
+            </div>
+            <ul>
+              <li><strong>60 秒情绪降温：</strong>刚吵崩或微信僵持时先平复父母生理怒火。</li>
+              <li><strong>三选一低负担输入：</strong>30秒语音吐槽 / 上传聊天截图（提取后原图自动脱敏销毁）/ 状态三选一，<strong>坚决杜绝现场偷录</strong>。</li>
+              <li><strong>先共情再给红绿灯话术：</strong>接住父母挫败感 → 对比本能踩雷话术与可一键复制的破冰微信话术 → 沉淀下次微行动约定。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>入口 B · 行前定策与 AI 拟真孩子语音陪练</span>
+              <span class="tag forest">主动备战</span>
+            </div>
+            <ul>
+              <li><strong>个性化孩子角色扮演：</strong>AI 依据家庭画像模拟自家孩子的年龄语气与常见反呛（如<em>“这把排位没打完呢烦不烦！”</em>）陪家长过招。</li>
+              <li><strong>实时教练耳语点评：</strong>对比强硬施压、说教讲理与共情守界三种回应的孩子反应，把“说教火气”练成“松弛定力”。</li>
+              <li><strong>算力封顶设计：</strong>设定<strong>每月 12 次</strong>实时连麦额度，锁死成本红线。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 图 4-2：两大创新体验视觉示意（伴侣统一战线卡 + 家庭关系温度周报） -->
+        <div class="grid-2">
+          <div class="card forest" style="padding:11px 13px;">
+            <div class="card-title">
+              <span>创新模块 · 轻量双亲共育《伴侣统一战线卡》</span>
+              <span class="tag wx">双家长共享会员</span>
+            </div>
+            <p style="margin-bottom:6px;">破解“妈妈温和沟通、爸爸回家一吼破功”：1 个 ¥365 会员绑定爸妈双账号，单次冲突一键生成 15 秒可读完的客观配合简报转发微信：</p>
+            <div style="background:#FFF;border:1px solid var(--forest-border);border-radius:7px;padding:7px 9px;font-size:10.2px;line-height:1.45;">
+              <div style="font-weight:800;color:var(--forest);margin-bottom:2px;">【卡片示例】今晚关于「子轩锁门与手机」配合共识</div>
+              <div>• <strong>共同底线：</strong>今晚不再二次敲门收手机，观察明早自主起床结果。</div>
+              <div>• <strong>请爸爸避雷：</strong>晚归后切勿推门训话或追问成绩，门口放杯温牛奶即可。</div>
+            </div>
+          </div>
+
+          <div class="card warm" style="padding:11px 13px;">
+            <div class="card-title">
+              <span>创新模块 · 去考核化《家庭关系温度周报》</span>
+              <span class="tag gold">第二曲线裂变抓手</span>
+            </div>
+            <p style="margin-bottom:6px;">彻底废除旧版“0%课程进度 / 0天打卡”的负反馈考核，用温暖的关系体感指标让父母看见微小改变并乐于分享：</p>
+            <div style="background:linear-gradient(135deg,#1B4332,#2D6A4F);color:#FFF;border-radius:7px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:9.5px;opacity:0.85;">本周家庭关系温度</div>
+                <div style="font-size:18px;font-weight:800;">68°C <span style="font-size:10px;background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:99px;">↗ 较上周 +12°</span></div>
+              </div>
+              <div style="text-align:right;font-size:10px;line-height:1.45;opacity:0.95;">
+                <div>忍住没吼稳住情绪：<strong>4 次</strong></div>
+                <div>冲突平均降温缩短至：<strong>15 分钟</strong></div>
+                <div>爸妈统一战线配合：<strong>3 次</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>兴智教育战略孵化项目 · 「知行家」AI 亲子实战伴侣立项书（V2.0 定稿版）</span>
+        <span>Page 4 of 8</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 5：二期孩子端、AI安全中枢与导师工作台 ==================== -->
+    <section class="a4-page" id="p5">
+      <div class="page-content">
+        <div class="page-running-head">
+          <span class="head-kicker">05 · TEEN SPACE, AI ENGINE & SAFETY EXEMPTION</span>
+          <span class="head-chap">二期 12 岁+孩子端壁垒、AI 状态机中枢与《生命安全豁免条款》合规红线</span>
+        </div>
+
+        <div class="sec-header">
+          <h2 class="sec-title">产品架构（下）：隐私防火墙守护信任，生命安全豁免守住法律底线</h2>
+          <div class="sec-lead">
+            一期不绑架孩子端即可完整跑通家长闭环；Phase 5 在家庭火药味下降后引入面向 <strong>12–18 岁</strong>的独立轻品牌树洞<strong>「回声岛 Echo」</strong>，并通过<strong>《生命安全豁免条款》</strong>彻底打通“保密承诺”与“危机监护预警”的合规闭环。
+          </div>
+        </div>
+
+        <!-- 图 5-1：孩子端双轨分流（隐私防火墙 vs 生命安全豁免熔断） -->
+        <div class="viz-frame">
+          <div class="viz-caption">
+            <span>图 5-1 · 二期 12–18 岁孩子端「回声岛 Echo」双轨运行机制（隐私防火墙 vs 生命安全法定豁免）</span>
+            <span class="sub">9–11 岁儿童不开放独立孩子端，由家长端单端闭环守护</span>
+          </div>
+          <svg viewBox="0 0 760 194" xmlns="http://www.w3.org/2000/svg">
+            <!-- 左：孩子端入口与入场协议 -->
+            <rect x="10" y="24" width="186" height="146" rx="10" fill="#171C28"/>
+            <text x="103" y="48" font-size="12" font-weight="800" fill="#7CE0C3" text-anchor="middle">Echo 回声岛 (12–18岁)</text>
+            <text x="103" y="64" font-size="9.2" fill="#94A3B8" text-anchor="middle">去管教感独立界面 · 情绪气压点选</text>
+            <rect x="22" y="76" width="162" height="82" rx="7" fill="#232B3D" stroke="#475569"/>
+            <text x="103" y="93" font-size="9.5" font-weight="700" fill="#FDE68A" text-anchor="middle">入场透明知情协议明示：</text>
+            <text x="103" y="110" font-size="8.8" fill="#E2E8F0" text-anchor="middle">🔒 日常吐槽 100% 物理隔离</text>
+            <text x="103" y="124" font-size="8.8" fill="#E2E8F0" text-anchor="middle">爸妈绝看不到原始聊天记录</text>
+            <text x="103" y="140" font-size="8.8" fill="#FCA5A5" text-anchor="middle">⚠️ 唯独危及生命安全时依法豁免</text>
+
+            <!-- 分流判断菱形/中枢 -->
+            <rect x="220" y="66" width="118" height="62" rx="8" fill="#FFF" stroke="#1B4332" stroke-width="1.6"/>
+            <text x="279" y="92" font-size="10.2" font-weight="800" fill="#1B4332" text-anchor="middle">高敏危机语义</text>
+            <text x="279" y="108" font-size="10.2" font-weight="800" fill="#1B4332" text-anchor="middle">毫秒级实时识别</text>
+            <line x1="196" y1="97" x2="220" y2="97" stroke="#475569" stroke-width="1.8"/>
+
+            <!-- 上轨：常规日常情绪 -->
+            <path d="M279 66 L279 42 L354 42" fill="none" stroke="#2D6A4F" stroke-width="1.8"/>
+            <rect x="356" y="12" width="394" height="72" rx="9" fill="#E8F2EC" stroke="#A6CEB6"/>
+            <text x="370" y="32" font-size="10.6" font-weight="800" fill="#1B4332">常规情绪轨道：严格物理隔离 + 孩子主动授权「表达翻译官」</text>
+            <text x="370" y="50" font-size="9" fill="#2A3B31">• 原始吐槽加密隔离，家长与后台导师均不可调阅日常原话，打消“监控软件”戒备。</text>
+            <text x="370" y="67" font-size="9" fill="#1B4332" font-weight="700">• 仅当孩子点击「帮我传声」→ AI 将带刺委屈脱敏为温和洞察卡，投递至家长端。</text>
+
+            <!-- 下轨：高危生命安全豁免 -->
+            <path d="M279 128 L279 152 L354 152" fill="none" stroke="#B93838" stroke-width="2"/>
+            <rect x="356" y="100" width="394" height="84" rx="9" fill="#FDF2F2" stroke="#F0B8B8" stroke-width="1.5"/>
+            <text x="370" y="120" font-size="10.6" font-weight="800" fill="#B93838">高危危机轨道（自伤/轻生/受侵害）：触发《生命安全豁免条款》</text>
+            <text x="370" y="138" font-size="9" fill="#5C1D1D">1. 即刻熔断普通 AI 对话，首屏强制置顶 12356 全国统一心理援助热线（24h公益）；</text>
+            <text x="370" y="154" font-size="9" fill="#5C1D1D">2. 自动开启兴智真人导师 30 分钟免费应急接管工单（同步家庭摘要，免重复盘问）；</text>
+            <text x="370" y="170" font-size="9" fill="#B93838" font-weight="700">3. 依法向监护人发送去指责化的《24小时安全守护预警清单》，兼顾伦理与法定责任。</text>
+          </svg>
+        </div>
+
+        <!-- 模块四 & 模块五双卡片：AI 专业状态机中枢 + 企业端运营与导师工作台 -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>模块四 · AI 实战状态机中枢与未成年人合规</span>
+              <span class="tag forest">拒绝正确废话</span>
+            </div>
+            <ul>
+              <li><strong>从长视频到实战状态机：</strong>联合兴智资深导师，将四大营课拆解为<strong>“冲突场景 → 情绪接纳 → 禁忌雷区 → 破冰台词 → 孩子反弹分支 A/B”</strong>结构化知识图谱，拒绝通用大模型盲目顺从。</li>
+              <li><strong>14 周岁法定分水岭合规：</strong>严格落实《个人信息保护法》第 31 条，针对 12–13 周岁未成年人制定专门《儿童个人信息保护规则》并执行监护人明示验证同意。</li>
+              <li><strong>用户数据主权与免责边界：</strong>明确声明“非医疗/心理诊断、不承诺结果”；支持聊天截图原图自动脱敏销毁与家长一键清空记忆。</li>
+            </ul>
+          </div>
+
+          <div class="card warm">
+            <div class="card-title">
+              <span>模块五 · 企业客户运营平台与人机协同导师台</span>
+              <span class="tag gold">后台商业引擎</span>
+            </div>
+            <ul>
+              <li><strong>全生命周期自动化经营：</strong>统一追踪新注册、首周复盘激活、活跃陪伴、沉默预警、待续费与高阶意向分层，自动触发温暖召回。</li>
+              <li><strong>人机协同导师接管台：</strong>在危机熔断或高阶预约时，经授权/安全豁免一键同步 AI 提炼的《近期冲突脉络与家庭雷区摘要》，导师接案效率提升 3 倍以上。</li>
+              <li><strong>单客 UE 与结算 BI 看板：</strong>按月实时监控单会员算力消耗、连麦频次、危机转人工率及母子公司 CPS 分账明细。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>兴智教育战略孵化项目 · 「知行家」AI 亲子实战伴侣立项书（V2.0 定稿版）</span>
+        <span>Page 5 of 8</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 6：三层商业模式与单客经济模型 UE V2.0 ==================== -->
+    <section class="a4-page" id="p6">
+      <div class="page-content">
+        <div class="page-running-head">
+          <span class="head-kicker">06 · BUSINESS MODEL & UNIT ECONOMICS (UE V2.0)</span>
+          <span class="head-chap">三层阶梯变现架构、控本抓手与单客经济模型精算</span>
+        </div>
+
+        <div class="sec-header">
+          <h2 class="sec-title">商业模式与单客 UE：¥365 独立高毛利底盘 + 18% CPS 高阶复利</h2>
+          <div class="sec-lead">
+            年度会员本身即构成<strong>毛利率 ~80% 的独立可持续盈利核心业务盘</strong>，绝非亏损引流工具。通过<strong>“微信端 0.6% 支付闭环省去苹果税”</strong>，在全额显性计提“危机真人导师兜底准备金”后，依然保持极厚安全垫。
+          </div>
+        </div>
+
+        <!-- 图 6-1：左三层价值阶梯塔 + 右单客 ¥365 成本毛利拆解图 -->
+        <div class="grid-2">
+          <div class="viz-frame">
+            <div class="viz-caption">
+              <span>图 6-1 · 三层阶梯变现架构</span>
+              <span class="sub">先建立高频信任，再自然生长高阶转化</span>
+            </div>
+            <svg viewBox="0 0 340 166" xmlns="http://www.w3.org/2000/svg">
+              <!-- L3 塔尖阶梯卡 -->
+              <rect x="64" y="8" width="212" height="40" rx="7" fill="#C85A32"/>
+              <text x="170" y="25" font-size="10" font-weight="800" fill="#FFF" text-anchor="middle">L3 高客单真人深度个案</text>
+              <text x="170" y="40" font-size="8.5" fill="#FFE8DC" text-anchor="middle">复杂停学陪跑与深度干预 · 18% CPS 分成</text>
+
+              <!-- L2 塔腰阶梯卡 -->
+              <rect x="34" y="54" width="272" height="44" rx="7" fill="#A6761E"/>
+              <text x="170" y="72" font-size="10" font-weight="800" fill="#FFF" text-anchor="middle">L2 需求触发式营课进阶 (年转化 3%–5%)</text>
+              <text x="170" y="88" font-size="8.6" fill="#FEF3C7" text-anchor="middle">衔接《明心营》《传承营》《幸福营》(AOV ~¥3600 · 18% CPS)</text>
+
+              <!-- L1 塔基阶梯卡 -->
+              <rect x="8" y="104" width="324" height="54" rx="8" fill="#1B4332"/>
+              <text x="170" y="123" font-size="10.8" font-weight="800" fill="#FFF" text-anchor="middle">L1 年度家庭会员基础盘 · ¥365 / 年 (1元/天)</text>
+              <text x="170" y="138" font-size="8.6" fill="#D8F3DC" text-anchor="middle">辅以¥9.9急救卡锚点 · 文字/异步复盘不限次 · 双家长共享</text>
+              <text x="170" y="151" font-size="8.4" fill="#F4C98E" text-anchor="middle">App语音拟真陪练12次/月 + 每年1次免费真人导师危机救援</text>
+            </svg>
+          </div>
+
+          <div class="viz-frame">
+            <div class="viz-caption">
+              <span>图 6-2 · 单家庭首年 ¥365 会员收入与成本拆解</span>
+              <span class="sub">实盘基准模型（不含 CPS 额外纯利 +¥25.9）</span>
+            </div>
+            <svg viewBox="0 0 340 166" xmlns="http://www.w3.org/2000/svg">
+              <!-- 总收入条 -->
+              <text x="10" y="22" font-size="10" font-weight="700" fill="#1A241E">年度订阅收入：¥365.0 (100%)</text>
+              <rect x="10" y="28" width="320" height="22" rx="5" fill="#E8F2EC" stroke="#2D6A4F"/>
+              <rect x="10" y="28" width="66" height="22" rx="5" fill="#C85A32"/>
+              <text x="43" y="43" font-size="9.2" font-weight="700" fill="#FFF" text-anchor="middle">成本¥75.2</text>
+              <text x="198" y="43" font-size="10" font-weight="800" fill="#1B4332" text-anchor="middle">获客前服务毛利：¥289.8 (79.4%)</text>
+
+              <!-- 四项成本明细水平条 -->
+              <text x="10" y="70" font-size="9.5" fill="#4A5750">① AI算力与语音 (12次/月连麦封顶)</text>
+              <rect x="195" y="60" width="95" height="13" rx="3" fill="#D97757"/>
+              <text x="296" y="70" font-size="9.5" font-weight="700" fill="#1A241E">¥41.0</text>
+
+              <text x="10" y="94" font-size="9.5" fill="#4A5750">② 云存储、强推送与基础运营</text>
+              <rect x="195" y="84" width="38" height="13" rx="3" fill="#E09F7D"/>
+              <text x="239" y="94" font-size="9.5" font-weight="700" fill="#1A241E">¥16.0</text>
+
+              <text x="10" y="118" font-size="9.5" fill="#4A5750">③ 危机真人导师兜底准备金 (新增显性计提)</text>
+              <rect x="195" y="108" width="33" height="13" rx="3" fill="#CA8A04"/>
+              <text x="234" y="118" font-size="9.5" font-weight="700" fill="#1A241E">¥14.0</text>
+
+              <text x="10" y="142" font-size="9.5" fill="#066E38" font-weight="700">④ 综合支付渠道费 (微信0.6%主力闭环)</text>
+              <rect x="195" y="132" width="11" height="13" rx="3" fill="#07A855"/>
+              <text x="212" y="142" font-size="9.5" font-weight="800" fill="#066E38">仅 ¥4.2 (1.1%)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 表 6-1：单客经济模型 UE V2.0 精算表 -->
+        <table class="pro-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">单客经济模型 (UE V2.0)</th>
+              <th style="width:24%;">目标区间 (单家庭/首年)</th>
+              <th style="width:16%;">基准实盘取值</th>
+              <th style="width:38%;">核心控本抓手与商业闭环机制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 年度会员订阅收入</strong></td>
+              <td>¥365 / 年</td>
+              <td><strong>¥365.0</strong></td>
+              <td>1元/天心理锚点，含双家长共享与1次危机真人保障；辅以¥9.9急救周卡对比提转化</td>
+            </tr>
+            <tr>
+              <td><strong>2. 高阶课 CPS 均摊纯利</strong></td>
+              <td>+¥16 – ¥36 / 年</td>
+              <td><strong>+¥25.9</strong></td>
+              <td>基准按 4.0% 会员进阶 × 均价 ¥3,600 × <strong>18% CPS 分成</strong>（100%纯毛利增益）</td>
+            </tr>
+            <tr>
+              <td><strong>3. 直接可变服务总成本</strong></td>
+              <td>¥63 – ¥100 / 年</td>
+              <td><strong>¥75.2</strong></td>
+              <td>大小模型路由+实时语音12次/月锁死算力(¥41)；微信0.6%支付压低渠道费(¥4.2)；危机人工准备金(¥14)；截图脱敏清理控云成本(¥16)</td>
+            </tr>
+            <tr class="row-em">
+              <td><strong>获客前单客综合毛利</strong></td>
+              <td><strong>¥281 – ¥338 / 年</strong></td>
+              <td><strong>¥315.7 (80.8%)</strong></td>
+              <td>单订阅毛利 ¥289.8 (79.4%)；叠加 CPS 后单客综合毛利达 ¥315.7 (80.8%)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- 场景 A vs 场景 B 获客回报对照 -->
+        <div class="grid-2">
+          <div class="card forest">
+            <div class="card-title">
+              <span>场景 A · 母公司存量与流转私域激活</span>
+              <span class="tag wx">首年强劲现金奶牛</span>
+            </div>
+            <p><strong>边际获客成本：仅 ¥20 / 户</strong>（含向母公司原私域结算 ¥18/单激活补贴 + ¥2 触达运营）。<br>
+            <strong>首年单客净贡献：高达 +¥295.7 / 户</strong>（不含 CPS 亦达 +¥269.8/户），上线即产生充沛正向现金流。</p>
+          </div>
+          <div class="card warm">
+            <div class="card-title">
+              <span>场景 B · 公域独立投放 + 社交裂变</span>
+              <span class="tag terra">首年打平 · 次年高复利</span>
+            </div>
+            <p><strong>前端付费 CAC ¥195–¥240</strong>，叠加《伴侣共识卡》低成本裂变后混合 CAC 约 <strong>¥160–¥180 / 户</strong>。<br>
+            <strong>首年即实现毛利覆盖获客成本并盈利（+¥135/户）</strong>，叠加次年 42% 零 CAC 续费，2 年 LTV/CAC 达 <strong>2.5x+</strong>。</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>兴智教育战略孵化项目 · 「知行家」AI 亲子实战伴侣立项书（V2.0 定稿版）</span>
+        <span>Page 6 of 8</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 7：三年营收与财务损益预测 HIGHLIGHTS ==================== -->
+    <section class="a4-page" id="p7">
+      <div class="page-content">
+        <div class="page-running-head">
+          <span class="head-kicker">07 · 3-YEAR FINANCIAL PROJECTION & GROUP SYNERGY</span>
+          <span class="head-chap">三年营收与损益预测 Highlights、回血节奏与母子公司合并收益总账</span>
+        </div>
+
+        <div class="sec-header">
+          <h2 class="sec-title">财务预测 Highlights：早期弹药扎实、Q2造血回正，保守底线下集团合并仍稳赚</h2>
+          <div class="sec-lead">
+            基于<strong>假设母公司种子启动资金 ¥200 万</strong>及四路可审计获客引擎（历史沉没池分两年盘活 + 月新增未转化流转 + 公域买量 + 共识卡/周报裂变）按<strong>签约收现口径（Billings）</strong>精算。
+          </div>
+        </div>
+
+        <!-- 4 大财务核心亮点卡片 -->
+        <div class="kpi-grid-4">
+          <div class="kpi-box highlight-forest">
+            <div class="kpi-label">假设母公司种子启动资金</div>
+            <div class="kpi-val">¥200<span style="font-size:12px;"> 万</span></div>
+            <div class="kpi-desc">专项保障双端研发、教研状态机攻坚、算法备案与冷启动缓冲</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">盈亏平衡与回正速度</div>
+            <div class="kpi-val">Q2转正</div>
+            <div class="kpi-desc">年满 ~1.18万户即打平；Y1-Q2单季造血，Q3累计回正</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">基准三年累计经营净利</div>
+            <div class="kpi-val">+¥833.6<span style="font-size:11px;">万</span></div>
+            <div class="kpi-desc">三年签约总营收 ¥4,274万；净利率稳步升至 20.3%</div>
+          </div>
+          <div class="kpi-box highlight-terra">
+            <div class="kpi-label">三年反哺兴智母体净现金</div>
+            <div class="kpi-val">+¥1,516<span style="font-size:11px;">万</span></div>
+            <div class="kpi-desc">撬动高阶课GMV ¥1,574万；保守底线下集团仍净赚+378万</div>
+          </div>
+        </div>
+
+        <!-- 图 7-1：左 Y1 Q1-Q4 现金流回正曲线 + 右 Y1-Y3 三柱增长图 -->
+        <div class="grid-2">
+          <div class="viz-frame">
+            <div class="viz-caption">
+              <span>图 7-1 · 首年 (Y1) 分季度回血与累计现金流转正</span>
+              <span class="sub">基准情景 (单位：万元)</span>
+            </div>
+            <svg viewBox="0 0 340 162" xmlns="http://www.w3.org/2000/svg">
+              <!-- 零轴线 -->
+              <line x1="34" y1="102" x2="324" y2="102" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <text x="28" y="105" font-size="8.5" fill="#64748B" text-anchor="end">0</text>
+
+              <!-- Q1: 当季 -56.3, 累计 -56.3 -->
+              <rect x="52" y="102" width="26" height="36" rx="3" fill="#DC2626" opacity="0.85"/>
+              <text x="65" y="149" font-size="8.8" font-weight="700" fill="#B91C1C" text-anchor="middle">-56.3</text>
+              <text x="65" y="96" font-size="8.5" fill="#64748B" text-anchor="middle">800户</text>
+              <text x="65" y="159" font-size="9" font-weight="700" fill="#333" text-anchor="middle">Y1-Q1</text>
+
+              <!-- Q2: 当季 +11.1, 累计 -45.2 -->
+              <rect x="124" y="93" width="26" height="9" rx="2" fill="#10B981"/>
+              <text x="137" y="88" font-size="8.8" font-weight="700" fill="#059669" text-anchor="middle">+11.1</text>
+              <text x="137" y="159" font-size="9" font-weight="700" fill="#333" text-anchor="middle">Y1-Q2(转正)</text>
+
+              <!-- Q3: 当季 +65.0, 累计 +19.8 -->
+              <rect x="198" y="56" width="26" height="46" rx="3" fill="#2D6A4F"/>
+              <text x="211" y="50" font-size="8.8" font-weight="700" fill="#1B4332" text-anchor="middle">+65.0</text>
+              <text x="211" y="159" font-size="9" font-weight="700" fill="#1B4332" text-anchor="middle">Y1-Q3(回本)</text>
+
+              <!-- Q4: 当季 +80.0, 累计 +99.8 -->
+              <rect x="272" y="50" width="26" height="52" rx="3" fill="#1B4332"/>
+              <text x="285" y="64" font-size="8.4" font-weight="800" fill="#FFF" text-anchor="middle">+80.0</text>
+              <text x="285" y="159" font-size="9" font-weight="700" fill="#333" text-anchor="middle">Y1-Q4</text>
+
+              <!-- 累计净现金流折线 -->
+              <polyline points="65,138 137,131 211,88 285,28" fill="none" stroke="#C85A32" stroke-width="2.2"/>
+              <circle cx="65" cy="138" r="3.5" fill="#C85A32"/>
+              <circle cx="137" cy="131" r="3.5" fill="#C85A32"/>
+              <circle cx="211" cy="88" r="4" fill="#C85A32"/>
+              <circle cx="285" cy="28" r="4" fill="#C85A32"/>
+              <text x="205" y="81" font-size="8.5" font-weight="800" fill="#C85A32" text-anchor="end">累计+19.8万</text>
+              <text x="276" y="21" font-size="9" font-weight="800" fill="#C85A32" text-anchor="end">全年累计净利 +99.8万</text>
+            </svg>
+          </div>
+
+          <div class="viz-frame">
+            <div class="viz-caption">
+              <span>图 7-2 · 基准三年营收、净利与反哺母体现金流</span>
+              <span class="sub">■ 总营收  ■ NewCo净利  ■ 反哺母体净现金 (万元)</span>
+            </div>
+            <svg viewBox="0 0 340 162" xmlns="http://www.w3.org/2000/svg">
+              <line x1="22" y1="138" x2="326" y2="138" stroke="#CBD5E1" stroke-width="1.2"/>
+
+              <!-- Y1: 625.5 / 99.8 / 236.2 -->
+              <rect x="42" y="106" width="20" height="32" rx="3" fill="#1B4332"/>
+              <text x="52" y="102" font-size="8.5" font-weight="700" fill="#1B4332" text-anchor="middle">626</text>
+              <rect x="65" y="132" width="20" height="6" rx="2" fill="#10B981"/>
+              <text x="75" y="128" font-size="8.2" font-weight="700" fill="#059669" text-anchor="middle">+100</text>
+              <rect x="88" y="125" width="20" height="13" rx="2" fill="#C85A32"/>
+              <text x="98" y="121" font-size="8.2" font-weight="700" fill="#C85A32" text-anchor="middle">236</text>
+              <text x="75" y="153" font-size="9.2" font-weight="700" fill="#333" text-anchor="middle">Y1 (1.6万户)</text>
+
+              <!-- Y2: 1404.2 / 278.7 / 501.9 -->
+              <rect x="142" y="66" width="20" height="72" rx="3" fill="#1B4332"/>
+              <text x="152" y="61" font-size="8.5" font-weight="700" fill="#1B4332" text-anchor="middle">1404</text>
+              <rect x="165" y="123" width="20" height="15" rx="2" fill="#10B981"/>
+              <text x="175" y="119" font-size="8.2" font-weight="700" fill="#059669" text-anchor="middle">+279</text>
+              <rect x="188" y="112" width="20" height="26" rx="2" fill="#C85A32"/>
+              <text x="198" y="108" font-size="8.2" font-weight="700" fill="#C85A32" text-anchor="middle">502</text>
+              <text x="175" y="153" font-size="9.2" font-weight="700" fill="#333" text-anchor="middle">Y2 (3.59万户)</text>
+
+              <!-- Y3: 2244.3 / 455.1 / 778.4 -->
+              <rect x="242" y="22" width="20" height="116" rx="3" fill="#1B4332"/>
+              <text x="252" y="17" font-size="8.8" font-weight="800" fill="#1B4332" text-anchor="middle">2244</text>
+              <rect x="265" y="114" width="20" height="24" rx="2" fill="#10B981"/>
+              <text x="275" y="110" font-size="8.5" font-weight="700" fill="#059669" text-anchor="middle">+455</text>
+              <rect x="288" y="97" width="20" height="41" rx="2" fill="#C85A32"/>
+              <text x="298" y="93" font-size="8.5" font-weight="700" fill="#C85A32" text-anchor="middle">778</text>
+              <text x="275" y="153" font-size="9.2" font-weight="700" fill="#333" text-anchor="middle">Y3 (5.74万户)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 表 7-1：基准情景三年损益明细表 -->
+        <table class="pro-table">
+          <thead>
+            <tr>
+              <th style="width:32%;">基准情景核心财务损益科目 (单位：万元)</th>
+              <th style="width:16%;">第 1 年 (Y1)</th>
+              <th style="width:16%;">第 2 年 (Y2)</th>
+              <th style="width:16%;">第 3 年 (Y3)</th>
+              <th style="width:20%;">三年累计 / 结构特征</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>活跃付费家庭总数</strong> (其中老客零成本续费)</td>
+              <td><strong>16,000 户</strong> (0)</td>
+              <td><strong>35,920 户</strong> (6,720)</td>
+              <td><strong>57,412 户</strong> (16,162)</td>
+              <td>Y3 老客续费占比达 28.2%</td>
+            </tr>
+            <tr>
+              <td><strong>NewCo 签约总营收</strong> (¥365订阅 + 18% CPS)</td>
+              <td><strong>¥625.5 万</strong></td>
+              <td><strong>¥1,404.2 万</strong></td>
+              <td><strong>¥2,244.3 万</strong></td>
+              <td><strong>累计 ¥4,274.0 万</strong></td>
+            </tr>
+            <tr>
+              <td>├─ 直接可变成本 / <strong>获客前综合毛利 (80.8%)</strong></td>
+              <td>120.3 / <strong>505.2 万</strong></td>
+              <td>270.1 / <strong>1,134.1 万</strong></td>
+              <td>431.7 / <strong>1,812.6 万</strong></td>
+              <td>累计毛利 <strong>¥3,451.8 万</strong></td>
+            </tr>
+            <tr>
+              <td>├─ 营销获客费 (私域补贴+公域) + 固定团队 OPEX</td>
+              <td>65.4 + 340.0 万</td>
+              <td>255.4 + 600.0 万</td>
+              <td>437.5 + 920.0 万</td>
+              <td>团队按 10→17→25 人稳健扩编</td>
+            </tr>
+            <tr class="row-em">
+              <td><strong>NewCo 经营净利润 (EBITDA / 净利率)</strong></td>
+              <td><strong>+¥99.8 万 (16.0%)</strong></td>
+              <td><strong>+¥278.7 万 (19.8%)</strong></td>
+              <td><strong>+¥455.1 万 (20.3%)</strong></td>
+              <td><strong>累计净利 +¥833.6 万</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- 表 7-2：三档情景与母公司合并协同收益对照表 -->
+        <table class="pro-table">
+          <thead>
+            <tr>
+              <th style="width:21%;">三档压力测试情景</th>
+              <th style="width:27%;">关键转化与续费假设</th>
+              <th style="width:24%;">三年 NewCo 累计营收 / 净利</th>
+              <th style="width:28%;">三年反哺兴智母体高阶课 GMV / 净现金*</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>保守底线情景</strong></td>
+              <td>私域转化 3.5%/5% · 续费 32% · 严控编制</td>
+              <td>营收 <strong>¥1,713.9万</strong> / 净利 -¥59.8万</td>
+              <td>GMV ¥404.6万 / <strong>母体净回流 +¥438.1万 (合并净赚+378万)</strong></td>
+            </tr>
+            <tr class="row-terra">
+              <td><strong>基准主力情景</strong></td>
+              <td>私域转化 5.5%/7.5% · 续费 42% · CPS 4%</td>
+              <td>营收 <strong>¥4,274.0万</strong> / 净利 <strong>+¥833.6万</strong></td>
+              <td>GMV ¥1,574.3万 / <strong>母体净回流 +¥1,516.4万</strong></td>
+            </tr>
+            <tr>
+              <td><strong>乐观爆发情景</strong></td>
+              <td>私域转化 7.5%/10% · 续费 50% · 裂变放量</td>
+              <td>营收 <strong>¥8,284.3万</strong> / 净利 <strong>+¥3,053.1万</strong></td>
+              <td>GMV ¥4,094.3万 / <strong>母体净回流 +¥3,752.1万</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="page-footer">
+        <span>*注：年费一次性预收使实际银行净现金流入优于权责发生制账面递延确认；反哺母体净现金含82%高阶课净收+¥18/单补贴+导师工时结算。</span>
+        <span>Page 7 of 8</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 8：分阶段双轨路线图、风控与首周行动清单 ==================== -->
+    <section class="a4-page" id="p8">
+      <div class="page-content">
+        <div class="page-running-head">
+          <span class="head-kicker">08 · DUAL-TRACK ROADMAP, RISK CONTROL & ACTION PLAN</span>
+          <span class="head-chap">双轨并行落地路线图、四大核心风控与启动首周必核基线</span>
+        </div>
+
+        <div class="sec-header">
+          <h2 class="sec-title">落地路线图与风险治理：小步快跑，微信先行收款、原生并行备案</h2>
+          <div class="sec-lead">
+            紧扣“数据验证、严控范围”的创业孵化纪律：<strong>上轨由微信端在 45–60 天内率先上线跑通收款与存量激活；下轨并行推进新公司大模型算法备案与原生 App 研发</strong>，无缝接棒深度语音陪练与二期孩子端壁垒。
+          </div>
+        </div>
+
+        <!-- 图 8-1：五阶段双轨并行路线图 -->
+        <div class="viz-frame">
+          <div class="viz-caption">
+            <span>图 8-1 · Phase 1 – Phase 5 双轨并行落地路线图与关键验证里程碑</span>
+            <span class="sub">消除应用商店合规审批长周期阻塞</span>
+          </div>
+          <svg viewBox="0 0 760 158" xmlns="http://www.w3.org/2000/svg">
+            <!-- 5 Columns -->
+            <!-- P1 -->
+            <rect x="6" y="10" width="142" height="140" rx="8" fill="#FFF" stroke="#D6CFC2"/>
+            <rect x="6" y="10" width="142" height="26" rx="8" fill="#2D6A4F"/>
+            <text x="77" y="27" font-size="10.2" font-weight="800" fill="#FFF" text-anchor="middle">Phase 1 · 定义与备案</text>
+            <text x="14" y="52" font-size="9.2" font-weight="700" fill="#1A241E">• 核验存量池与结算细则</text>
+            <text x="14" y="68" font-size="9.2" fill="#4A5750">• 拆解20个高频冲突状态机</text>
+            <text x="14" y="84" font-size="9.2" fill="#4A5750">• 锁定双端原型与定稿PRD</text>
+            <text x="14" y="100" font-size="9.2" font-weight="700" fill="#C85A32">• 启动ICP/软著/算法备案</text>
+            <rect x="14" y="116" width="126" height="24" rx="5" fill="#F3EFE7"/>
+            <text x="77" y="132" font-size="8.8" font-weight="700" fill="#1B4332" text-anchor="middle">里程碑：状态机SOP与安全红线</text>
+
+            <!-- P2 -->
+            <rect x="157" y="10" width="142" height="140" rx="8" fill="#FFF" stroke="#7AD3A4" stroke-width="1.4"/>
+            <rect x="157" y="10" width="142" height="26" rx="8" fill="#07A855"/>
+            <text x="228" y="27" font-size="10.2" font-weight="800" fill="#FFF" text-anchor="middle">Phase 2 · 微信端MVP</text>
+            <text x="165" y="52" font-size="9.2" font-weight="700" fill="#066E38">• 微信端急救与¥365收款上线</text>
+            <text x="165" y="68" font-size="9.2" fill="#4A5750">• 30秒语音/截图复盘+共识卡</text>
+            <text x="165" y="84" font-size="9.2" fill="#4A5750">• 危机熔断转导师基础工作台</text>
+            <text x="165" y="100" font-size="9.2" fill="#4A5750">• 并行研发原生iOS/安卓主体</text>
+            <rect x="165" y="116" width="126" height="24" rx="5" fill="#E6F7EE"/>
+            <text x="228" y="132" font-size="8.8" font-weight="700" fill="#066E38" text-anchor="middle">里程碑：具备内测与闭环收款</text>
+
+            <!-- P3 -->
+            <rect x="308" y="10" width="142" height="140" rx="8" fill="#FFF" stroke="#D6CFC2"/>
+            <rect x="308" y="10" width="142" height="26" rx="8" fill="#1B4332"/>
+            <text x="379" y="27" font-size="10.2" font-weight="800" fill="#FFF" text-anchor="middle">Phase 3 · 原生App接棒</text>
+            <text x="316" y="52" font-size="9.2" fill="#4A5750">• 邀请9-18岁种子家庭内测</text>
+            <text x="316" y="68" font-size="9.2" font-weight="700" fill="#1B4332">• 原生App完成备案上架</text>
+            <text x="316" y="84" font-size="9.2" font-weight="700" fill="#C85A32">• 上线拟真语音陪练(12次/月)</text>
+            <text x="316" y="100" font-size="9.2" fill="#4A5750">• 系统强推送与关系温度周报</text>
+            <rect x="316" y="116" width="126" height="24" rx="5" fill="#E8F2EC"/>
+            <text x="379" y="132" font-size="8.8" font-weight="700" fill="#1B4332" text-anchor="middle">里程碑：复盘率与双端衔接达标</text>
+
+            <!-- P4 -->
+            <rect x="459" y="10" width="142" height="140" rx="8" fill="#FFF" stroke="#D6CFC2"/>
+            <rect x="459" y="10" width="142" height="26" rx="8" fill="#A6761E"/>
+            <text x="530" y="27" font-size="10.2" font-weight="800" fill="#FFF" text-anchor="middle">Phase 4 · 存量商业验证</text>
+            <text x="467" y="52" font-size="9.2" font-weight="700" fill="#1A241E">• 批量导入14-30天未转化池</text>
+            <text x="467" y="68" font-size="9.2" fill="#4A5750">• 验证转化率、留存与真实算力</text>
+            <text x="467" y="84" font-size="9.2" fill="#4A5750">• 跑通母子公司补贴与18% CPS</text>
+            <text x="467" y="100" font-size="9.2" font-weight="700" fill="#066E38">• 实现单季经营现金流转正</text>
+            <rect x="467" y="116" width="126" height="24" rx="5" fill="#FBF5E6"/>
+            <text x="530" y="132" font-size="8.8" font-weight="700" fill="#A6761E" text-anchor="middle">里程碑：跑通正向UE与回血</text>
+
+            <!-- P5 -->
+            <rect x="610" y="10" width="144" height="140" rx="8" fill="#FFF" stroke="#F0C9B8"/>
+            <rect x="610" y="10" width="144" height="26" rx="8" fill="#C85A32"/>
+            <text x="682" y="27" font-size="10.2" font-weight="800" fill="#FFF" text-anchor="middle">Phase 5 · 双端壁垒扩张</text>
+            <text x="618" y="52" font-size="9.2" font-weight="700" fill="#C85A32">• 上线12岁+「回声岛」树洞</text>
+            <text x="618" y="68" font-size="9.2" fill="#4A5750">• 授权翻译官+生命安全豁免</text>
+            <text x="618" y="84" font-size="9.2" fill="#4A5750">• 自动化生命周期BI全面运营</text>
+            <text x="618" y="100" font-size="9.2" fill="#4A5750">• 公域独立买量与社交裂变放量</text>
+            <rect x="618" y="116" width="128" height="24" rx="5" fill="#FDF0EA"/>
+            <text x="682" y="132" font-size="8.8" font-weight="700" fill="#C85A32" text-anchor="middle">里程碑：ARR规模增长与高续费</text>
+          </svg>
+        </div>
+
+        <!-- 四大核心风控矩阵 -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>风险 01 · 教研内容“正确废话化”风险</span>
+              <span class="tag gold">产品口碑命门</span>
+            </div>
+            <p><strong>应对：</strong>绝不将长视频字幕简单切片做朴素 RAG；Phase 1 组建“AI产品+兴智一线资深导师”联合专班，按冲突状态机、禁忌话术与反弹分支重构知识库。</p>
+          </div>
+          <div class="card danger">
+            <div class="card-title">
+              <span>风险 02 · 未成年人心理危机与隐私冲突</span>
+              <span class="tag danger">法律合规红线</span>
+            </div>
+            <p><strong>应对：</strong>严守非医疗诊断声明与 14 周岁儿童监护人验证同意；建立高敏语义毫秒熔断 + 12356 热线 + 首单免费导师介入；孩子端明示执行<strong>《生命安全豁免条款》</strong>。</p>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span>风险 03 · 双端迁移与孩子端冷启动阻力</span>
+              <span class="tag forest">架构解耦</span>
+            </div>
+            <p><strong>应对：</strong>一期家长单端独立交付完整价值，不绑架孩子端；微信端先完成收款，再以“每月12次拟真语音陪练+谈话前定心推送”高价值权益自然牵引付费用户登录 App。</p>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span>风险 04 · 低客单价下算力与人工成本击穿</span>
+              <span class="tag terra">UE 刚性锁死</span>
+            </div>
+            <p><strong>应对：</strong>大小模型智能路由 + 实时语音连麦锁死 12 次/月上限；微信端 0.6% 支付闭环规避高额渠道税；免费危机导师连线限 1 次/年，BI 看板按月预警单客成本偏差。</p>
+          </div>
+        </div>
+
+        <!-- 启动第 1 周行动对齐框 -->
+        <div class="card forest" style="padding:11px 14px;">
+          <div class="card-title" style="margin-bottom:5px;">
+            <span>立项获批后首周（Week 1）启动执行与基线核验清单</span>
+            <span class="tag forest">Next Steps · 迈向全面预算锁定</span>
+          </div>
+          <div class="grid-2" style="gap:8px;font-size:10.8px;color:var(--ink-sec);">
+            <div>
+              <strong>1. 存量私域池净值盘点：</strong>拉通兴智私域团队核实未拉黑且在 9–18 岁的历史未转化家庭准确基数（校准 20 万户基准假设）。<br>
+              <strong>2. 月度新鲜沉没线索流速：</strong>确认当前每月满 14–30 天未成交高阶课的新增线索量级与企微触达SOP。
+            </div>
+            <div>
+              <strong>3. 高阶课净客单价与 CPS 协议签署：</strong>确认《明心营》《传承营》《幸福营》扣退费实收均价，签署内部激活补贴（¥18）与 CPS（18%）结算细则。<br>
+              <strong>4. 新公司主体设立与算法备案启动：</strong>第一时间并行提交 ICP、软著与生成式 AI 算法备案材料，抢占原生 App 上架时间窗口。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>兴智教育战略孵化项目 · 「知行家」AI 亲子实战伴侣立项书（V2.0 定稿版）</span>
+        <span>Page 8 of 8</span>
+      </footer>
+    </section>
+
+  </main>
+</body>
+</html>

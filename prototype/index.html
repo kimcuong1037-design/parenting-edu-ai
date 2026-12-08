@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知行家 · AI 亲子实战伴侣 — 全链路多视角交互原型 (兴智教育战略孵化)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="studio-app">
+    <!-- 顶部路演视角与全局控制栏 -->
+    <header class="studio-topbar" id="studio-topbar"></header>
+
+    <!-- 主舞台：左侧路演导览 + 中央仿真交互区 + 右侧立项决策注解 -->
+    <div class="studio-workspace" id="studio-workspace">
+      <aside class="story-rail" id="story-rail" aria-label="全链路场景导览"></aside>
+      <main class="stage-center" id="stage-center"></main>
+      <aside class="decision-rail" id="decision-rail" aria-label="立项决策与旧版对照"></aside>
+    </div>
+  </div>
+
+  <!-- 全局模态弹窗（微信支付抽屉 / 伴侣共识卡预览 / 旧版小馨痛点对比 / 微知识胶囊） -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- 全局轻提示 -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="state.js"></script>
+  <script src="view-wechat.js"></script>
+  <script src="view-app-parent.js"></script>
+  <script src="view-app-teen.js"></script>
+  <script src="view-workbench.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
