@@ -28,10 +28,10 @@ window.computeThreeYearForecast = function () {
   const varCost = s.fcPreset === 'cons' ? 82.0 : (s.fcPreset === 'opt' ? 70.0 : 75.2);
   const crisisReserve = s.fcPreset === 'cons' ? 15.0 : (s.fcPreset === 'opt' ? 13.0 : 14.0);
 
-  // 团队固定研发运营预算随业务规模阶梯适配（体现母公司业务单元全面预算控费机制）
-  let opexArr = [3400000, 6000000, 9200000];
-  if (scale <= 0.5) opexArr = [2800000, 3800000, 4800000];
-  else if (scale >= 1.5) opexArr = [3800000, 7800000, 13200000];
+  // 团队固定研发运营预算随业务规模阶梯适配（全资深 AI-Native 精锐团队，基准首年 7 人 ¥480 万）
+  let opexArr = [4800000, 7200000, 10200000];
+  if (scale <= 0.5) opexArr = [4200000, 5000000, 5800000];
+  else if (scale >= 1.5) opexArr = [5200000, 8600000, 13800000];
 
   const r1 = s.fcRenewalPct / 100;
   const r2 = Math.min(0.75, r1 + 0.16);
@@ -361,7 +361,7 @@ window.renderWorkbenchView = function () {
             <div class="kpi-card">
               <div class="k-label">三年 NewCo 累计经营净利润</div>
               <div class="k-val" style="color:${Number(fc.sumEbitda) >= 0 ? 'var(--brand-forest)' : 'var(--crisis-red)'};">${Number(fc.sumEbitda) >= 0 ? '+' : ''}¥${fc.sumEbitda} 万</div>
-              <div class="k-sub">假设母公司种子启动资金 ¥200 万（备足早期弹药）</div>
+              <div class="k-sub">假设母公司种子启动资金 ¥450 万（目标 ¥400–500万 · 7人全资深团队）</div>
             </div>
             <div class="kpi-card">
               <div class="k-label">首年盈亏平衡付费家庭门槛</div>
@@ -430,7 +430,7 @@ window.renderWorkbenchView = function () {
               </div>
 
               <div style="margin-top:12px;padding:9px 11px;background:var(--bg-subtle);border-radius:10px;font-size:11.5px;color:var(--text-secondary);">
-                💡 <strong>集团合并安全垫结论：</strong>即使切到「保守底线」，虽然 NewCo 账面三年微亏约 60 万，但同期为兴智母体零获客成本带回 <strong>+¥438 万净现金回流</strong>，集团合并报表从首年起依然稳赚不赔。
+                💡 <strong>集团合并安全垫结论：</strong>即使切到「保守底线」，¥450 万种子资金仍可全额兜底 NewCo 三年累计亏损（-¥420 万）不断链，且同期为兴智母体零获客成本反哺 <strong>+¥438 万净现金回流</strong>，集团合并仍净赚 +¥18 万；基准情景下集团合并净收益达 <strong>+¥1,990 万（4.4x ROI）</strong>。
               </div>
             </div>
 
@@ -468,7 +468,7 @@ window.renderWorkbenchView = function () {
               </div>
               <div style="display:flex;justify-content:center;gap:18px;font-size:11px;color:var(--text-secondary);margin-bottom:12px;">
                 <span><i style="display:inline-block;width:10px;height:10px;background:var(--brand-forest);border-radius:2px;margin-right:4px;"></i>NewCo签约总营收</span>
-                <span><i style="display:inline-block;width:10px;height:10px;background:#10B981;border-radius:2px;margin-right:4px;"></i>NewCo经营净利润</span>
+                <span><i style="display:inline-block;width:10px;height:10px;background:#10B981;border-radius:2px;margin-right:4px;"></i>NewCo经营净利润（红柱为亏损）</span>
                 <span><i style="display:inline-block;width:10px;height:10px;background:var(--brand-amber);border-radius:2px;margin-right:4px;"></i>反哺兴智母体净现金</span>
               </div>
 
