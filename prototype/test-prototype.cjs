@@ -18,7 +18,16 @@ function getEl(id) {
         _set: new Set(),
         add(c) { this._set.add(c); },
         remove(c) { this._set.delete(c); },
-        contains(c) { return this._set.has(c); }
+        contains(c) { return this._set.has(c); },
+        toggle(c, force) {
+          if (force === undefined) {
+            if (this._set.has(c)) this._set.delete(c); else this._set.add(c);
+          } else if (force) {
+            this._set.add(c);
+          } else {
+            this._set.delete(c);
+          }
+        }
       },
       addEventListener() {},
       appendChild(child) { this.children.push(child); }
@@ -36,15 +45,24 @@ global.document = {
 };
 
 const dir = __dirname;
-for (const file of ['state.js', 'view-wechat.js', 'view-app-parent.js', 'view-app-teen.js', 'view-workbench.js', 'app.js']) {
+for (const file of ['icons.js', 'state.js', 'view-wechat.js', 'view-app-parent.js', 'view-app-teen.js', 'view-workbench.js', 'app.js']) {
   require(path.join(dir, file));
 }
 
-// 1. 初始化渲染测试
+// 1. 初始化渲染测试（含纯净预览模式切换、换一换、避坑提示展开）
 global._onReady();
 assert.equal(window.STATE.perspective, 'wechat');
-assert.ok(getEl('stage-center').innerHTML.includes('知行家 · 亲子实战急救'), '微信端首屏应正常渲染');
-assert.ok(getEl('stage-center').innerHTML.includes('30秒语音吐槽'), '三选一低负担输入应存在');
+assert.ok(getEl('stage-center').innerHTML.includes('今天和子轩相处得怎么样'), '微信端首屏应正常渲染温暖迎宾');
+assert.ok(getEl('stage-center').innerHTML.includes('30秒语音吐槽'), '底部低负担语音输入应存在');
+assert.ok(getEl('stage-center').innerHTML.includes('assets/coach-avatar.jpg'), '定制松林绿伴侣插画应正确挂载');
+window.toggleFocusMode();
+assert.equal(window.STATE.focusMode, true);
+window.toggleFocusMode();
+assert.equal(window.STATE.focusMode, false);
+window.cycleQuickPrompts();
+assert.equal(window.STATE.wxPromptBatch, 1);
+window.toggleWhyNotBad();
+assert.equal(window.STATE.wxShowBadScript, true);
 
 // 2. 伴侣共识卡转发与点亮协同测试 (决策3)
 window.switchWxTab('partner');
@@ -133,11 +151,13 @@ assert.ok(Number(optFc.sumRev) > 8000, '乐观情景三年累计营收应超8000
 window.updateForecastParam('fcPrivConvPct', 8.0);
 assert.equal(window.STATE.fcPreset, 'custom');
 
-// 8. 校验打包后的离线单文件 HTML 完整性
+// 8. 校验打包后的离线单文件 HTML 完整性（含插画 Base64 内联）
 const bundledPath = path.resolve(dir, '..', '交付', '知行家-AI亲子实战伴侣-全链路交互原型.html');
 const bundledHtml = fs.readFileSync(bundledPath, 'utf-8');
 assert.ok(!bundledHtml.includes('<script src='), '离线单文件不应残留外部 script 引用');
 assert.ok(!bundledHtml.includes('<link rel="stylesheet"'), '离线单文件不应残留外部 css 引用');
+assert.ok(!bundledHtml.includes('assets/coach-avatar.jpg'), '离线单文件应已将伴侣插画内联为 Data URI');
+assert.ok(bundledHtml.includes('data:image/jpeg;base64,'), '离线单文件应包含内联 Base64 插画');
 assert.ok(bundledHtml.includes('生命安全豁免条款'), '离线单文件应包含完整业务逻辑');
 
 console.log('ALL_8_END_TO_END_JOURNEYS_PASSED');

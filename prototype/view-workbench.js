@@ -121,6 +121,7 @@ window.computeThreeYearForecast = function () {
 window.renderWorkbenchView = function () {
   const s = window.STATE;
   const fam = window.getCurrentFamily();
+  const ico = window.ICO;
   const fc = window.computeThreeYearForecast();
   const maxBarVal = Math.max(2500, ...fc.years.map(y => y.revTotalWan));
 
@@ -128,23 +129,26 @@ window.renderWorkbenchView = function () {
     <div class="workbench-shell">
       <div class="wb-header">
         <div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <h2 style="font-size:17px;font-weight:800;">知行家 · 企业客户运营、导师协同与商业预测中台</h2>
-            <span class="pill amber">NewCo 独立核算商业引擎</span>
+          <div style="display:flex;align-items:center;gap:9px;">
+            <h2 style="font-size:17px;font-weight:800;letter-spacing:-0.01em;">知行家 · 企业客户运营、导师协同与财务沙盘中台</h2>
+            <span class="vip-gold-badge">NewCo 独立核算</span>
           </div>
-          <p style="font-size:12px;color:rgba(255,255,255,0.72);margin-top:2px;">
+          <p style="font-size:12px;color:rgba(247,244,237,0.72);margin-top:3px;">
             前台 AI 承接 80% 高频标准化陪伴 · 后台真人导师接管高危熔断与复杂个案 · 单元 UE 与三年损益实时推演
           </p>
         </div>
         <div class="wb-subnav">
           <button class="wb-tab ${s.wbTab === 'crisis' ? 'active' : ''}" onclick="window.switchWbTab('crisis')">
-            🛡️ 导师危机熔断接管台 ${s.crisisActive ? '● 紧急待接管' : ''}
+            ${ico.svg('shield', 14)}
+            <span>导师危机接管台 ${s.crisisActive ? '● 紧急' : ''}</span>
           </button>
           <button class="wb-tab ${s.wbTab === 'ue' ? 'active' : ''}" onclick="window.switchWbTab('ue')">
-            📊 单客 UE 与母子公司 CPS 账本
+            ${ico.svg('layers', 14)}
+            <span>单客 UE 与 CPS 账本</span>
           </button>
           <button class="wb-tab ${s.wbTab === 'forecast' ? 'active' : ''}" onclick="window.switchWbTab('forecast')">
-            📈 三年营收预测动态沙盘
+            ${ico.svg('chart', 14)}
+            <span>三年营收预测沙盘</span>
           </button>
         </div>
       </div>

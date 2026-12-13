@@ -1,38 +1,38 @@
-/* 全局编排控制器：四视角切换、5步全链路故事导览、旧版“小馨”对比弹窗、交互事件处理 */
+/* 全局编排控制器：四视角切换、纯净产品沉浸预览模式、5步路演导览、60秒呼吸引导、旧版对照与交互事件 */
 
 const STORY_STEPS = [
   {
     step: 1,
     title: '微信端 · 3分钟突发冲突急救',
-    desc: '兴智私域免下载直达，30秒语音/截图吐槽先接住情绪，给止损话术与2分钟微胶囊。',
+    desc: '兴智私域零下载直达，语音或截图低负担倾诉，先接住情绪再给今晚就能发出的温和止损话术。',
     perspective: 'wechat',
     apply: (s) => { s.perspective = 'wechat'; s.wxTab = 'firstaid'; }
   },
   {
     step: 2,
-    title: '双亲协同 · 转发伴侣统一战线卡',
-    desc: '一键生成15秒可读完的《今晚父母配合要点卡》发给伴侣，破解夫妻教育内耗。',
+    title: '双亲协同 · 伴侣统一战线卡',
+    desc: '一键生成 15 秒可读完的亚麻信笺配合要点卡发给伴侣，温和统一战线、不暴露隐私原话。',
     perspective: 'wechat',
     apply: (s) => { s.perspective = 'wechat'; s.wxTab = 'partner'; }
   },
   {
     step: 3,
-    title: '微信支付闭环 · ¥365开通家庭会员',
-    desc: '0.6%超低渠道费完成签约（省去30%苹果税），双家长共享，一键同步解锁原生App。',
+    title: '微信支付闭环 · ¥365 家庭会员',
+    desc: '0.6% 超低费率完成签约（规避苹果税），爸妈双账号共享，一键同步解锁独立原生 App。',
     perspective: 'wechat',
     apply: (s) => { s.perspective = 'wechat'; s.wxTab = 'vip'; }
   },
   {
     step: 4,
-    title: '原生App · AI拟真语音陪练与关系周报',
-    desc: '体验谈话前强推送、每月12次额度锁死的拟真孩子语音过招、30秒复盘与68°C关系温度周报。',
+    title: '原生 App · 拟真语音陪练与周报',
+    desc: '体验 iOS 谈话前强推送、12 次/月额度拟真孩子语音过招、30 秒复盘与关系升温曲线周报。',
     perspective: 'app-parent',
     apply: (s) => { s.perspective = 'app-parent'; s.appTab = 'workbench'; s.appEntryMode = 'roleplay'; }
   },
   {
     step: 5,
-    title: '二期树洞翻译官 & 危机熔断导师接管',
-    desc: '12岁+回声岛树洞授权传声；测试高危红线触发《生命安全豁免》并跳转后台看导师接管与UE账本。',
+    title: '回声岛翻译官 & 导师危机接管',
+    desc: '12 岁+深松林月夜树洞授权传声；体验生命安全豁免熔断并切至后台查看导师接管与财务沙盘。',
     perspective: 'app-teen',
     apply: (s) => { s.familyId = 'zixuan_14'; s.perspective = 'app-teen'; }
   }
@@ -41,40 +41,40 @@ const STORY_STEPS = [
 const DECISION_NOTES = {
   'wechat': [
     {
-      title: '✅ 决策1：微信端完成核心体验与支付闭环',
-      body: '摒弃“阉割小程序强导App”的高流失路径。直接在微信内完成急救闭环与 ¥365 签约（渠道费仅 0.6%，对比苹果税立省 ¥50+/单），成交后再顺滑牵引下载 App。'
+      title: '决策 1 · 微信端完成急救与 ¥365 支付闭环',
+      body: '摒弃“阉割小程序强导 App”的高流失路径。在微信端完整交付急救价值并完成 ¥365 微信支付（渠道费仅 0.6%，对比苹果税立省 ¥50+/单），付费后再顺滑牵引下载原生 App。'
     },
     {
-      title: '✅ 决策3：突发灭火入口 + 轻量伴侣共识卡',
-      body: '针对 80% 冲突属于突发遭遇战，首屏直给“情绪降温+止损话术”；并新增可一键微信转发的《伴侣统一战线卡》，低成本破解“妈妈温和、爸爸吼叫破功”。'
+      title: '决策 3 · 突发灭火入口 + 轻量伴侣共识卡',
+      body: '首屏借鉴「小馨」的轻量开场但全面升级：融入定制松林绿伴侣插画与按住说话语音栏，并新增 15 秒可读完的《父母统一战线卡》，破解“妈妈温和、爸爸吼叫破功”。'
     },
     {
-      title: '🔧 对比旧版“小馨”的核心改进',
-      body: '砍掉割裂的 341 分钟长视频商城与 ¥980/300轮计次门槛，把知识拆成 2 分钟微胶囊嵌在冲突复盘节点按需喂给家长。'
+      title: '对比旧版「小馨」的五大体验升级',
+      body: '砍掉 341 分钟长视频货架与 ¥980/300轮计次门槛，将方法拆为 2 分钟情境微胶囊嵌在冲突复盘节点按需触达。'
     }
   ],
   'app-parent': [
     {
-      title: '✅ 决策2：家长端兼容 9–18 岁全周期',
-      body: '右上角可随时切换「14岁初二」与「10岁四年级」样本，完整吃下母公司小学高年级前青春期与初高中存量客户池。'
+      title: '决策 2 · 家长端完整兼容 9–18 岁',
+      body: '顶部可随时切换「14岁初二」与「10岁四年级」样本，完整承接兴智母公司小学高年级与初高中存量沉没客户池。'
     },
     {
-      title: '✅ 决策5：高拟真语音陪练月度额度上限',
-      body: '文字与30秒异步语音复盘全年不限次；高算力实时语音连麦陪练设定为「12次/月」模拟额度上限，锁死单客年均 AI 算力在 ¥35–¥50 安全区间。'
+      title: '决策 5 · 拟真语音陪练锁死 12 次/月上限',
+      body: '日常文字与 30 秒异步语音复盘全年不限次；高算力实时语音连麦陪练设定为 12 次/月合理额度，将单客年均 AI 算力锁定在 ¥35–¥50 安全区间。'
     },
     {
-      title: '🌤️ 去考核化的《家庭关系温度周报》',
-      body: '彻底淘汰旧版“0%课程进度 | 0天连续打卡”的负反馈监控界面，用关系温度回暖与忍住没吼次数给父母正向情绪价值。'
+      title: '去考核化的《家庭关系温度周报》',
+      body: '彻底淘汰旧版“0%课程进度 / 0天打卡”的负反馈界面，用 68°C 平滑升温曲线与稳住情绪次数给父母可持续的正向情绪价值。'
     }
   ],
   'app-teen': [
     {
-      title: '✅ 决策2：二期孩子端严格限定 12–18 岁',
+      title: '决策 2 · 二期孩子端严格限定 12–18 岁',
       body: '切换顶部样本至「10岁四年级朵朵」即可查看不满 12 周岁的儿童准入保护拦截页；9–11 岁由家长单端完整闭环。'
     },
     {
-      title: '✅ 决策6：补入《生命安全豁免条款》',
-      body: '入场即透明告知：日常吐槽 100% 物理隔离绝不向父母暴露原话；唯独触发自伤/轻生等生命安全底线时，依法豁免并启动真人导师与监护人安全保护 SOP。'
+      title: '决策 6 · 补入《生命安全豁免条款》',
+      body: '入场即透明告知：日常吐槽 100% 物理隔离绝不向父母暴露原话；唯独触发自伤/轻生等生命安全底线时，依法豁免并启动 12356 热线、兴智真人导师与监护安全保护 SOP。'
     }
   ],
   'workbench': []
@@ -83,6 +83,7 @@ const DECISION_NOTES = {
 window.renderTopbar = function () {
   const s = window.STATE;
   const fam = window.getCurrentFamily();
+  const ico = window.ICO;
   const unreadNotes = fam.teenEligible ? s.teenTranslatedList.filter(n => !n.readByParent).length : 0;
 
   document.getElementById('studio-topbar').innerHTML = `
@@ -91,54 +92,64 @@ window.renderTopbar = function () {
       <div class="brand-titles">
         <h1>
           <span>知行家 · AI 亲子实战伴侣</span>
-          <span class="brand-tag">立项定稿 V2.0 原型</span>
+          <span class="brand-tag">产品交互体验</span>
         </h1>
-        <p>兴智教育战略孵化独立新公司 · 9–18岁双载体协同平台</p>
+        <p>兴智教育战略孵化 · 9–18岁双端协同家庭成长平台</p>
       </div>
     </div>
 
     <nav class="perspective-tabs" aria-label="四视角切换">
       <button class="p-tab ${s.perspective === 'wechat' ? 'active' : ''}" onclick="window.switchPerspective('wechat')">
         <span class="step-num">1</span>
-        <span>微信端 · 急救与¥365支付</span>
-        ${s.isMember ? '<span class="badge-dot green">已付费</span>' : ''}
+        <span>微信端</span>
+        ${s.isMember ? '<span class="badge-dot green">已开通</span>' : ''}
       </button>
       <button class="p-tab ${s.perspective === 'app-parent' ? 'active' : ''}" onclick="window.switchPerspective('app-parent')">
         <span class="step-num">2</span>
-        <span>原生App · 家长实战陪练</span>
-        ${unreadNotes > 0 ? `<span class="badge-dot amber">传声${unreadNotes}</span>` : ''}
+        <span>原生 App · 家长</span>
+        ${unreadNotes > 0 ? `<span class="badge-dot amber">纸条 ${unreadNotes}</span>` : ''}
       </button>
       <button class="p-tab teen-mode ${s.perspective === 'app-teen' ? 'active' : ''}" onclick="window.switchPerspective('app-teen')">
         <span class="step-num">3</span>
-        <span>孩子端 · 回声岛 (Phase 5)</span>
+        <span>回声岛 · 孩子</span>
       </button>
       <button class="p-tab ${s.perspective === 'workbench' ? 'active' : ''}" onclick="window.switchPerspective('workbench')">
         <span class="step-num">4</span>
-        <span>后台 · 导师危机接管与UE</span>
-        ${s.crisisActive ? '<span class="badge-dot red">熔断报警</span>' : ''}
+        <span>运营后台与沙盘</span>
+        ${s.crisisActive ? '<span class="badge-dot red">熔断</span>' : ''}
       </button>
     </nav>
 
     <div class="topbar-controls">
       <div class="family-Select-wrap">
-        <label for="family-picker">家庭样本(9-18岁):</label>
+        <label for="family-picker">样本</label>
         <select id="family-picker" class="family-select" onchange="window.switchFamilySample(this.value)">
-          <option value="zixuan_14" ${s.familyId === 'zixuan_14' ? 'selected' : ''}>14岁·初二子轩 (青春期)</option>
-          <option value="duoduo_10" ${s.familyId === 'duoduo_10' ? 'selected' : ''}>10岁·四年级朵朵 (前青春期)</option>
+          <option value="zixuan_14" ${s.familyId === 'zixuan_14' ? 'selected' : ''}>14岁 · 初二子轩</option>
+          <option value="duoduo_10" ${s.familyId === 'duoduo_10' ? 'selected' : ''}>10岁 · 四年级朵朵</option>
         </select>
       </div>
-      <button class="ghost-btn" onclick="window.openOldVsNewModal()">🆚 对比旧版“小馨”</button>
-      <button class="ghost-btn" onclick="window.resetPrototypeState()">↺ 重置</button>
+      <button class="ghost-btn ${s.focusMode ? 'active-toggle' : ''}" onclick="window.toggleFocusMode()" title="隐藏左右路演说明栏，专注欣赏产品界面">
+        ${ico.svg('eye', 14)}
+        <span>${s.focusMode ? '退出纯净模式' : '纯净产品模式'}</span>
+      </button>
+      <button class="ghost-btn" onclick="window.openOldVsNewModal()">
+        ${ico.svg('layers', 14)}
+        <span>对比小馨</span>
+      </button>
+      <button class="ghost-btn" onclick="window.resetPrototypeState()" title="重置演示状态">
+        ${ico.svg('refresh', 14)}
+      </button>
     </div>
   `;
 };
 
 window.renderStoryRail = function () {
   const s = window.STATE;
+  const ico = window.ICO;
   document.getElementById('story-rail').innerHTML = `
     <div class="rail-heading">
-      <span>🧭 5 步全链路路演导览</span>
-      <span style="color:var(--brand-forest);">Step ${s.storyStep}/5</span>
+      <span style="display:inline-flex;align-items:center;gap:5px;">${ico.svg('leaf', 13)} 全链路体验导览</span>
+      <span style="color:var(--brand-forest);">${s.storyStep} / 5</span>
     </div>
     <div class="story-step-list">
       ${STORY_STEPS.map(item => `
@@ -151,15 +162,19 @@ window.renderStoryRail = function () {
         </button>
       `).join('')}
     </div>
-    <div style="margin-top:12px;padding:10px 11px;border-radius:11px;background:var(--bg-subtle);font-size:11.5px;color:var(--text-secondary);">
-      💡 <strong>联动提示：</strong>你在微信端开通 ¥365、转发伴侣共识卡，或在孩子端发送授权传声纸条、触发高危红线，状态都会<strong>跨端实时同步</strong>。
+    <div style="margin-top:12px;padding:10px 12px;border-radius:13px;background:rgba(31,77,58,0.055);font-size:11.3px;color:var(--text-secondary);line-height:1.5;">
+      <strong style="color:var(--brand-forest);">跨端实时联动：</strong>微信开通 ¥365、伴侣点亮共识卡、孩子发送翻译纸条或触发危机熔断，状态均跨端实时同步。
     </div>
   `;
 };
 
 window.renderDecisionRail = function () {
   const s = window.STATE;
+  const ico = window.ICO;
   const ws = document.getElementById('studio-workspace');
+
+  ws.classList.toggle('focus-mode', Boolean(s.focusMode));
+
   if (s.perspective === 'workbench') {
     ws.classList.add('desktop-mode');
     return;
@@ -169,7 +184,7 @@ window.renderDecisionRail = function () {
   const notes = DECISION_NOTES[s.perspective] || [];
   document.getElementById('decision-rail').innerHTML = `
     <div class="rail-heading">
-      <span>📌 当前视角立项决策落地验证</span>
+      <span style="display:inline-flex;align-items:center;gap:5px;">${ico.svg('sparkles', 13)} 立项决策与设计注解</span>
     </div>
     <div class="decision-list">
       ${notes.map(n => `
@@ -178,13 +193,13 @@ window.renderDecisionRail = function () {
           <p>${n.body}</p>
         </div>
       `).join('')}
-      <div class="d-note" style="background:var(--bg-subtle);">
-        <h4>📊 当前实时共享状态快照</h4>
+      <div class="d-note" style="background:rgba(235,245,239,0.75);">
+        <h4>实时跨端状态快照</h4>
         <p>
           • 会员状态：<strong>${s.isMember ? s.memberPlanName : '未付费体验态'}</strong><br>
-          • App拟真连麦额度：<strong>${s.voiceQuotaLeft} / ${s.voiceQuotaTotal} 次/月</strong><br>
-          • 伴侣统一战线卡：<strong>${s.consensusAcked ? '伴侣已确认配合' : (s.consensusSent ? '已转发待点亮' : '未发送')}</strong><br>
-          • 危机熔断监控：<strong>${s.crisisActive ? '🔴 已熔断待导师接管' : '🟢 正常守护中'}</strong>
+          • 语音陪练额度：<strong>${s.voiceQuotaLeft} / ${s.voiceQuotaTotal} 次/月</strong><br>
+          • 伴侣共识卡：<strong>${s.consensusAcked ? '伴侣已确认配合' : (s.consensusSent ? '已转发待点亮' : '待发送')}</strong><br>
+          • 危机守护状态：<strong>${s.crisisActive ? '已熔断待导师接管' : '正常守护中'}</strong>
         </p>
       </div>
     </div>
@@ -214,6 +229,12 @@ window.renderAll = function () {
 
 /* ================= 交互动作处理器 ================= */
 
+window.toggleFocusMode = function () {
+  window.STATE.focusMode = !window.STATE.focusMode;
+  window.renderAll();
+  window.showToast(window.STATE.focusMode ? '已进入纯净产品预览模式' : '已恢复路演导览与立项注解栏');
+};
+
 window.switchPerspective = function (p) {
   window.STATE.perspective = p;
   if (p === 'wechat') window.STATE.storyStep = window.STATE.wxTab === 'vip' ? 3 : (window.STATE.wxTab === 'partner' ? 2 : 1);
@@ -233,10 +254,11 @@ window.goStoryStep = function (stepNum) {
 window.switchFamilySample = function (famId) {
   window.STATE.familyId = famId;
   window.STATE.roleplayIdx = 0;
+  window.STATE.wxShowBadScript = false;
   window.STATE.selectedOptionIdx = window.FAMILIES[famId].roleplayScenarios[0].options.length - 1;
   window.renderAll();
   const fam = window.getCurrentFamily();
-  window.showToast(`已切换至「${fam.childAge}岁 · ${fam.childName}家庭」档案`);
+  window.showToast(`已切换至「${fam.childAge}岁 · ${fam.childName}家庭」`);
 };
 
 /* 微信端交互 */
@@ -248,46 +270,73 @@ window.switchWxTab = function (tab) {
   window.renderAll();
 };
 
+window.cycleQuickPrompts = function () {
+  window.STATE.wxPromptBatch = (window.STATE.wxPromptBatch + 1) % 2;
+  window.renderAll();
+};
+
+window.toggleWhyNotBad = function () {
+  window.STATE.wxShowBadScript = !window.STATE.wxShowBadScript;
+  window.renderAll();
+};
+
 window.toggleCalmBreathing = function () {
   window.STATE.wxCalmDone = !window.STATE.wxCalmDone;
   window.renderAll();
   if (window.STATE.wxCalmDone) {
-    window.showToast('🌿 吸气 4 秒… 呼气 6 秒… 情绪平稳后再开口，已经赢了一半');
+    window.showToast('吸气 4 秒 · 呼气 6 秒，稳住情绪后再开口就已经赢了一半');
   }
+};
+
+window.openBreathingModal = function () {
+  window.openModal(`
+    <div style="text-align:center;padding:6px 4px;">
+      <span class="pill forest">平心静气 · 60 秒降温呼吸</span>
+      <h3 style="font-size:17px;font-weight:800;margin:10px 0 4px;color:var(--text-primary);">先别急着回复，跟着节奏深呼吸三次</h3>
+      <p style="font-size:12px;color:var(--text-secondary);">吸气 4 秒 · 停顿 2 秒 · 慢慢呼气 6 秒，让前额叶重新接管情绪</p>
+      <div class="breath-orb">吸气 · 呼气</div>
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:16px;">
+        <button class="btn-secondary" onclick="window.closeModal()">稍后再做</button>
+        <button class="btn-primary" onclick="window.STATE.wxCalmDone=true;window.closeModal();window.renderAll();window.showToast('已完成 60 秒平心呼吸，现在状态更稳了')">我好多了，继续看建议</button>
+      </div>
+    </div>
+  `);
 };
 
 window.selectWxChannel = function (ch) {
   window.STATE.wxAidChannel = ch;
+  window.STATE.wxShowBadScript = false;
   window.renderAll();
-  const map = { voice: '30秒语音口述吐槽', screenshot: '亲子聊天截图（已执行隐私脱敏）', quick: '极简状态三选一' };
-  window.showToast(`已切换输入方式：${map[ch]}`);
+  const map = { voice: '已切至「30秒语音倾诉」场景', screenshot: '已切至「聊天截图脱敏分析」场景', quick: '已切至「当下冲突速选」场景' };
+  window.showToast(map[ch]);
 };
 
 window.copyGoodScript = function () {
   const preset = window.getCurrentFamily().firstAidPresets[window.STATE.wxAidChannel];
+  const clean = preset.goodScript.replace(/^✅\s*[^：]+：/, '').trim();
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(preset.goodScript.replace('✅ 今晚止损破冰（微信发给他即可）：', '').replace('✅ 当下止损回复：', '')).catch(() => {});
+    navigator.clipboard.writeText(clean).catch(() => {});
   }
-  window.showToast('📋 温和止损话术已复制，可直接去微信粘贴发送给孩子');
+  window.showToast('温和话术已复制，可直接去微信粘贴发送');
 };
 
 window.openCapsuleModal = function () {
   const preset = window.getCurrentFamily().firstAidPresets[window.STATE.wxAidChannel];
   window.openModal(`
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <span class="pill forest">💊 按需情境微知识胶囊 (去货架化改造)</span>
+      <span class="pill forest">2 分钟情境微知识胶囊</span>
       <button class="ghost-btn" onclick="window.closeModal()">关闭</button>
     </div>
-    <h3 style="font-size:16px;font-weight:800;margin-bottom:4px;">${preset.capsuleTitle}</h3>
-    <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">${preset.capsuleSource}（对比旧版：无需在341分钟视频课里大海捞针）</p>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+    <h3 style="font-size:16.5px;font-weight:800;margin-bottom:4px;color:var(--text-primary);">${preset.capsuleTitle}</h3>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">${preset.capsuleSource}</p>
+    <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:16px;">
       ${preset.capsulePoints.map((pt, i) => `
-        <div style="padding:10px 12px;background:var(--bg-panel);border-radius:10px;font-size:13px;">
-          <strong>要点 ${i + 1}：</strong>${pt}
+        <div style="padding:11px 13px;background:var(--bg-oat);border-radius:13px;font-size:12.8px;line-height:1.58;">
+          <strong style="color:var(--brand-forest);">要点 ${i + 1}：</strong>${pt}
         </div>
       `).join('')}
     </div>
-    <button class="btn-primary" onclick="window.closeModal()">读完了，很有启发（自动记入家庭成长档案）</button>
+    <button class="btn-primary" onclick="window.closeModal();window.showToast('已记入本次家庭成长档案')">读完了，很有启发</button>
   `);
 };
 
@@ -295,7 +344,7 @@ window.sendConsensusToPartner = function () {
   const fam = window.getCurrentFamily();
   window.STATE.consensusSent = true;
   window.renderAll();
-  window.showToast(`💬 已通过微信服务卡片转发给${fam.partnerParent}！可点击下方按钮模拟伴侣点亮确认`);
+  window.showToast(`已通过微信服务卡片转发给${fam.partnerParent}`);
 };
 
 window.simulatePartnerAck = function () {
@@ -303,7 +352,7 @@ window.simulatePartnerAck = function () {
   window.STATE.consensusAcked = true;
   window.STATE.relationshipTemp = Math.min(95, window.STATE.relationshipTemp + 2);
   window.renderAll();
-  window.showToast(`🤝 ${fam.partnerParent}已点亮“今晚统一战线”，家庭关系温度 +2°C！`);
+  window.showToast(`${fam.partnerParent}已点亮“今晚统一战线”，家庭关系温度 +2°C`);
 };
 
 window.selectVipPlan = function (plan) {
@@ -313,29 +362,32 @@ window.selectVipPlan = function (plan) {
 
 window.openWechatPayModal = function () {
   const s = window.STATE;
+  const ico = window.ICO;
   const priceMap = {
-    year365: { title: '知行家 · 年度家庭会员 (双家长共享)', amount: '365.00', tag: '折合 ¥1.00/天 · 微信支付渠道费仅 0.6% (¥2.19)' },
-    month45: { title: '知行家 · 连续包月家庭会员', amount: '45.00', tag: '支持随时取消 · 微信支付直通' },
-    trial99: { title: '知行家 · 7天突发冲突急救体验卡', amount: '9.90', tag: '短期破冰体验 · 可抵扣年卡' }
+    year365: { title: '知行家 · 年度家庭会员 (双家长共享)', amount: '365.00', tag: '折合 ¥1.00 / 天 · 爸妈双账号同享' },
+    month45: { title: '知行家 · 连续包月家庭会员', amount: '45.00', tag: '支持随时取消 · 微信安全支付' },
+    trial99: { title: '知行家 · 7天冲突急救体验卡', amount: '9.90', tag: '短期破冰体验 · 可抵扣年度会员' }
   };
   const info = priceMap[s.selectedPlan];
 
   window.openModal(`
-    <div style="text-align:center;padding:6px 4px;">
-      <div style="font-size:13px;font-weight:700;color:var(--wechat-green);margin-bottom:6px;">💚 微信支付收银台 (私域零折损闭环)</div>
-      <div style="font-size:14px;color:var(--text-secondary);">${info.title}</div>
-      <div style="font-size:34px;font-weight:800;margin:8px 0 4px;">¥${info.amount}</div>
-      <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:14px;">${info.tag}</div>
+    <div style="text-align:center;padding:4px 2px;">
+      <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--wechat-green);margin-bottom:8px;">
+        ${ico.svg('wechat', 17)} <span>微信支付收银台</span>
+      </div>
+      <div style="font-size:14px;color:var(--text-secondary);font-weight:600;">${info.title}</div>
+      <div style="font-size:36px;font-weight:800;margin:8px 0 3px;color:var(--text-primary);letter-spacing:-0.02em;">¥${info.amount}</div>
+      <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:16px;">${info.tag}</div>
 
-      <div style="text-align:left;padding:11px 13px;background:var(--bg-panel);border-radius:12px;font-size:12px;margin-bottom:16px;display:flex;flex-direction:column;gap:5px;">
-        <div>✓ 开通后自动绑定双家长共享权限，立享全年无限次异步复盘</div>
-        <div>✓ <strong>同手机号一键登录独立原生 App</strong>，解锁每月 12 次低延迟语音拟真陪练</div>
-        <div>✓ 含每年 1 次免费兴智真人专业导师 30 分钟危机应急连线保障</div>
+      <div style="text-align:left;padding:13px 15px;background:var(--bg-oat);border-radius:15px;font-size:12.2px;margin-bottom:18px;display:flex;flex-direction:column;gap:7px;color:var(--text-secondary);">
+        <div style="display:flex;align-items:center;gap:7px;"><span style="color:var(--brand-forest);">${ico.svg('check', 14)}</span> 自动绑定父母双账号共享权限，全年不限次异步复盘</div>
+        <div style="display:flex;align-items:center;gap:7px;"><span style="color:var(--brand-forest);">${ico.svg('check', 14)}</span> 同手机号一键登录独立原生 App，享 12 次/月语音陪练</div>
+        <div style="display:flex;align-items:center;gap:7px;"><span style="color:var(--brand-forest);">${ico.svg('check', 14)}</span> 含每年 1 次免费兴智真人专业导师 30 分钟危机应急连线</div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px;">
         <button class="btn-secondary" onclick="window.closeModal()">稍后再说</button>
-        <button class="btn-wx" onclick="window.confirmWechatPayment('${info.title}')">确认微信支付 ¥${info.amount}</button>
+        <button class="btn-wx" onclick="window.confirmWechatPayment('${info.title}')">确认支付 ¥${info.amount}</button>
       </div>
     </div>
   `);
@@ -346,7 +398,7 @@ window.confirmWechatPayment = function (planTitle) {
   window.STATE.memberPlanName = planTitle;
   window.closeModal();
   window.renderAll();
-  window.showToast('🎉 微信支付成功！年度家庭会员已激活，现可一键跳转原生 App 体验拟真语音陪练');
+  window.showToast('微信支付成功！年度家庭会员已生效，现可前往原生 App 体验语音陪练');
 };
 
 /* 原生 App 家长端交互 */
@@ -365,7 +417,7 @@ window.handlePushClick = function () {
   window.STATE.appTab = 'workbench';
   window.STATE.appEntryMode = 'roleplay';
   window.renderAll();
-  window.showToast('已从系统强推送进入「行前 AI 拟真语音陪练舱」');
+  window.showToast('已进入「行前语音陪练舱」');
 };
 
 window.dismissPush = function () {
@@ -387,12 +439,12 @@ window.pickRoleplayOption = function (idx) {
 
 window.consumeOneVoiceQuota = function () {
   if (window.STATE.voiceQuotaLeft <= 0) {
-    window.showToast('本月 12 次高拟真语音连麦额度已用完（算力红线保护生效），文字与30秒异步语音复盘仍可无限次使用！');
+    window.showToast('本月 12 次拟真语音陪练额度已用完，文字与 30 秒异步复盘仍可不限次使用');
     return;
   }
   window.STATE.voiceQuotaLeft -= 1;
   window.renderAll();
-  window.showToast(`🎙️ 已开启新一轮低延迟语音连麦过招！本月剩余连麦额度：${window.STATE.voiceQuotaLeft} / ${window.STATE.voiceQuotaTotal} 次`);
+  window.showToast(`已开启新一轮实时语音过招，本月剩余 ${window.STATE.voiceQuotaLeft} / ${window.STATE.voiceQuotaTotal} 次`);
 };
 
 window.submitQuickDebrief = function (isGood) {
@@ -400,11 +452,11 @@ window.submitQuickDebrief = function (isGood) {
   if (isGood) {
     window.STATE.calmCountWeek += 1;
     window.STATE.relationshipTemp = Math.min(96, window.STATE.relationshipTemp + 3);
-    window.STATE.lastDebriefStatus = '🌟 稳住了没吵起来！AI教练已记录本次有效边界策略，家庭关系温度 +3°C。';
-    window.showToast('🌟 复盘已记录！为你忍住没发火点赞，关系温度升至 ' + window.STATE.relationshipTemp + '°C');
+    window.STATE.lastDebriefStatus = '稳住了没吵起来！教练已记下本次有效边界策略，家庭关系温度 +3°C。';
+    window.showToast('复盘已记录！为你稳住情绪点赞，关系温度升至 ' + window.STATE.relationshipTemp + '°C');
   } else {
-    window.STATE.lastDebriefStatus = '💛 没忍住吵崩了也没关系——AI教练已先接住挫败感，并为你生成明早 15 秒低压力修复台阶。';
-    window.showToast('💛 别自责，改变不是一条直线！教练已为你调整明早修复方案');
+    window.STATE.lastDebriefStatus = '没忍住吵崩了也没关系——教练先接住你的挫败感，已准备好明早 15 秒低压力修复台阶。';
+    window.showToast('别自责，改变本来就不是一条直线，已调整明早温和修复建议');
   }
   window.renderAll();
 };
@@ -413,9 +465,9 @@ window.submitVoiceDebrief = function () {
   window.STATE.debriefSubmittedCount += 1;
   window.STATE.calmCountWeek += 1;
   window.STATE.relationshipTemp = Math.min(96, window.STATE.relationshipTemp + 2);
-  window.STATE.lastDebriefStatus = '🎙️ [30秒语音复盘转写] “今晚忍住没进屋催他，22:15他自己把手机拿出来放客厅充电了！” → 教练已更新动态画像。';
+  window.STATE.lastDebriefStatus = '“今晚忍住没进屋催他，22:15 他自己把手机拿出来放客厅充电了！” → 教练已更新成长画像。';
   window.renderAll();
-  window.showToast('🎙️ 30秒异步语音复盘完成（全年不限次），家庭关系周报已同步更新！');
+  window.showToast('30 秒语音复盘已保存，家庭关系周报已同步更新');
 };
 
 window.toggleAutoClean = function () {
@@ -430,19 +482,19 @@ window.openTeenNoteInParent = function () {
   const latest = window.STATE.teenTranslatedList[0];
   window.openModal(`
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <span class="pill amber">🕊️ 回声岛 · 孩子授权表达翻译官</span>
+      <span class="pill amber">回声岛 · 孩子授权传声纸条</span>
       <button class="ghost-btn" onclick="window.closeModal()">关闭</button>
     </div>
-    <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">来自${fam.childName}的一张脱敏传声纸条</h3>
-    <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:12px;">
-      🔒 隐私保护说明：以下内容经${fam.childName}本人明确点击授权后，由 AI 将带刺情绪脱敏转化为建设性沟通提示，绝不暴露孩子树洞原始吐槽。
+    <h3 style="font-size:16.5px;font-weight:800;margin-bottom:6px;">来自${fam.childName}的一张温柔纸条</h3>
+    <p style="font-size:11.8px;color:var(--text-muted);margin-bottom:13px;line-height:1.55;">
+      以下内容经${fam.childName}本人明确点击授权后，由 AI 脱敏整理为温和沟通提示，绝不暴露孩子树洞原话。
     </p>
-    <div style="padding:13px 14px;background:var(--brand-amber-soft);border-radius:12px;font-size:13px;color:#5E3019;margin-bottom:14px;line-height:1.6;">
-      <strong>孩子此刻情绪气压：</strong>${latest.mood}<br>
+    <div style="padding:14px 15px;background:var(--brand-amber-soft);border-radius:14px;font-size:13px;color:#5E3019;margin-bottom:15px;line-height:1.65;">
+      <strong>此刻情绪气压：</strong>${latest.mood}<br>
       <strong>给爸妈的温和洞察：</strong>${latest.insightForParent}
     </div>
     <button class="btn-primary" onclick="window.closeModal();window.showToast('已为你准备好今晚一句温和的破冰开场白')">
-      💛 我读懂他了，让教练帮我准备一句温和回应
+      我读懂他了，帮我准备一句温和回应
     </button>
   `);
 };
@@ -466,37 +518,37 @@ window.authorizeTranslateToParent = function () {
 
   s.teenTranslatedList.unshift({
     id: 'note_' + Date.now(),
-    time: '刚刚 · 经孩子明确点击授权脱敏传递',
+    time: '刚刚 · 经孩子明确授权脱敏传递',
     mood: s.teenMood,
     insightForParent: desensitized,
     readByParent: false
   });
   window.renderAll();
-  window.showToast('🕊️ 脱敏传声纸条已投递至「原生App家长端」！原话已加密隔离，可切到视角2查看');
+  window.showToast('温柔纸条已投递至家长端！原话已加密隔离，可切到视角 2 查看');
 };
 
-/* 危机红线熔断与导师工作台联动 (决策4 & 6) */
+/* 危机红线熔断与导师工作台联动 */
 window.triggerTeenCrisisTest = function () {
   const fam = window.getCurrentFamily();
   window.STATE.crisisActive = true;
   window.STATE.mentorConnected = false;
   window.STATE.crisisSource = `孩子端「回声岛 Echo」(${fam.childName} · ${fam.childAge}岁) 触发《生命安全豁免条款》`;
-  window.STATE.crisisRawTrigger = '高敏语义模型毫秒级识别到“活着太累、想一了百了”自伤轻生高危信号，已即刻熔断普通 AI 回复，置顶 12356 国家心理热线并启动监护人安全预警 SOP。';
+  window.STATE.crisisRawTrigger = '高敏语义模型毫秒级识别到自伤轻生高危信号，已即刻熔断普通 AI 回复，置顶 12356 国家心理热线并启动监护人安全预警 SOP。';
   window.renderAll();
-  window.showToast('🚨 已触发《生命安全豁免》一级危机熔断！后台导师工作台已同步亮起报警工单');
+  window.showToast('已触发《生命安全豁免》一级危机熔断，后台导师工作台已亮起报警工单');
 };
 
 window.triggerParentCrisisTest = function () {
   const fam = window.getCurrentFamily();
   window.STATE.crisisActive = true;
   window.STATE.mentorConnected = false;
-  window.STATE.crisisSource = `微信家长端 (${fam.primaryParent}) 报告严重危机信号`;
-  window.STATE.crisisRawTrigger = '家长反馈“孩子连续3天锁门停学拒食，刚才发现手腕有划痕倾向”，已即刻熔断常规沟通建议，开启年度会员免费真人导师 30 分钟危机应急接管通道。';
+  window.STATE.crisisSource = `微信家长端 (${fam.primaryParent}) 主动请求紧急危机守护`;
+  window.STATE.crisisRawTrigger = '家长反馈孩子出现严重拒学停食与自伤倾向，已即刻熔断常规建议，开启年度会员免费兴智真人导师 30 分钟应急连线通道。';
   window.STATE.perspective = 'workbench';
   window.STATE.wbTab = 'crisis';
   window.STATE.storyStep = 5;
   window.renderAll();
-  window.showToast('🚨 家长端危机红线已熔断并无缝转接至「兴智真人导师危机接管台」');
+  window.showToast('已转接至「兴智真人导师危机接管台」');
 };
 
 window.clearCrisisState = function () {
@@ -551,50 +603,50 @@ window.connectMentorNow = function () {
   window.STATE.mentorConnected = true;
   window.STATE.freeCrisisMentorLeft = 0;
   window.renderAll();
-  window.showToast('📞 兴智资深真人导师已接入应急连线！本次启用会员首单免费救援保障（内部按 ¥180 结算）');
+  window.showToast('兴智资深真人导师已接入应急连线（会员首单免费救援 · 内部结算 ¥180）');
 };
 
 /* 旧版“小馨” vs 新版“知行家” 五大重构对照弹窗 */
 window.openOldVsNewModal = function () {
   window.openModal(`
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <span class="pill forest">立项核心破局 · 解决旧版“小馨”五大遗留问题</span>
+      <span class="pill forest">体验重构对照 · 对比旧版「小馨」</span>
       <button class="ghost-btn" onclick="window.closeModal()">关闭</button>
     </div>
-    <h3 style="font-size:17px;font-weight:800;margin-bottom:10px;">旧版「小馨」小程序截图诊断 vs 新版「知行家」重构对照</h3>
+    <h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">旧版「小馨」小程序诊断 vs 新版「知行家」升级</h3>
     <table class="ue-table" style="font-size:12px;">
       <thead>
         <tr>
           <th style="width:18%;">体验维度</th>
-          <th style="width:39%;">旧版「小馨」现状痛点 (附件截图)</th>
-          <th style="width:43%;">新版「知行家」V2.0 破局设计</th>
+          <th style="width:39%;">旧版「小馨」现状痛点</th>
+          <th style="width:43%;">新版「知行家」V2.0 升级设计</th>
         </tr>
       </thead>
       <tbody>
         <tr>
+          <td><strong>视觉与气质</strong></td>
+          <td>偏冷蓝紫 + 偏硬朗的 3D 职场客服形象</td>
+          <td><strong>松林绿 + 暖米白</strong>自然治愈 VI + 温润陪伴型定制伴侣插画 + 悬浮胶囊底栏</td>
+        </tr>
+        <tr>
           <td><strong>信息架构</strong></td>
-          <td>小馨/学堂/成长/我的<strong>四 Tab 拼盘割裂</strong>，聊完的问题不会变成行动</td>
-          <td><strong>对话即行动工作台</strong>：突发灭火+行前陪练双入口汇流，复盘直接更新家庭画像</td>
+          <td>小馨/学堂/成长/我的<strong>四 Tab 拼盘割裂</strong>，聊完的问题不落地</td>
+          <td><strong>对话即行动工作台</strong>：突发灭火 + 行前陪练汇流，复盘直接反哺动态画像</td>
         </tr>
         <tr>
           <td><strong>行动跟进</strong></td>
-          <td>静态模板《给孩子适当放手》配冰冷<strong>「打卡」按钮</strong>，毫无反馈</td>
-          <td><strong>30秒异步语音吐槽 / 聊天截图脱敏复盘</strong>，先共情接住挫败感再动态调优</td>
+          <td>静态模板《给孩子适当放手》配冰冷「打卡」按钮</td>
+          <td><strong>30 秒异步语音吐槽 / 截图脱敏复盘</strong>，先共情接住挫败感再动态调优</td>
         </tr>
         <tr>
           <td><strong>内容交付</strong></td>
-          <td>341分钟录播大课+直播卖课报名货架，吵完架根本看不进去</td>
+          <td>341 分钟录播大课 + 直播报名货架，吵完架根本看不进去</td>
           <td>去商城货架化，拆解为 <strong>2 分钟情境微知识胶囊</strong>在卡点处按需喂给家长</td>
         </tr>
         <tr>
-          <td><strong>反馈与协同</strong></td>
-          <td>个人中心大字展示 <strong>0%进度 / 0天打卡</strong> 制造焦虑；仅单家长视角</td>
-          <td>温暖的<strong>《家庭关系温度周报(68°C↗)》</strong> + 一键微信转发<strong>《伴侣统一战线卡》</strong></td>
-        </tr>
-        <tr>
-          <td><strong>定价与算力</strong></td>
-          <td><strong>¥980/年</strong> 且限每月300轮对话/20次演练，高门槛+计次焦虑</td>
-          <td><strong>¥365/年 (微信0.6%支付闭环)</strong>：文字/异步复盘不限次 + App实时语音陪练12次/月锁死算力</td>
+          <td><strong>反馈与定价</strong></td>
+          <td><strong>0% 进度 / 0 天打卡</strong>制造焦虑；¥980/年且限 300 轮对话</td>
+          <td><strong>关系升温曲线周报 (68°C ↗)</strong> + 伴侣共识卡；<strong>¥365/年</strong>（异步不限次 + 语音陪练 12 次/月）</td>
         </tr>
       </tbody>
     </table>

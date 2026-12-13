@@ -235,12 +235,15 @@ function createInitialState() {
     perspective: 'wechat',        // 'wechat' | 'app-parent' | 'app-teen' | 'workbench'
     familyId: 'zixuan_14',        // 'zixuan_14' (14岁) | 'duoduo_10' (10岁)
     storyStep: 1,                 // 1..5 路演导览步骤
+    focusMode: false,             // 纯净产品沉浸预览模式（隐藏左右路演说明栏）
 
     // 微信端内部子页与交互状态
     wxTab: 'firstaid',            // 'firstaid' | 'partner' | 'vip'
     wxAidChannel: 'voice',        // 'voice' | 'screenshot' | 'quick'
     wxCalmDone: false,
-    wxAidGenerated: true,         // 默认展示一次开箱即见的急救效果，也可切换通道实时重新生成
+    wxAidGenerated: true,
+    wxShowBadScript: false,       // 避坑对比温和折叠，保持首屏呼吸感
+    wxPromptBatch: 0,             // “换一换”快捷情境提问轮换
     selectedPlan: 'year365',      // 'trial99' | 'month45' | 'year365'
 
     // 商业会员与双端权益状态
