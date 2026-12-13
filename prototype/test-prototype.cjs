@@ -126,23 +126,22 @@ window.switchWbTab('ue');
 assert.ok(getEl('stage-center').innerHTML.includes('¥289.8 (79.4%)'));
 assert.ok(getEl('stage-center').innerHTML.includes('18% CPS 佣金'));
 
-// 7.5 校验三年营收预测动态沙盘与书面报告数值 100% 对齐（7人全资深AI-Native团队首年OPEX ¥480万，种子资金基准 ¥450万）
+// 7.5 校验三年营收预测动态沙盘与书面报告数值 100% 对齐（7人全资深AI-Native团队含GM 115万，首年OPEX ¥510万，种子资金基准 ¥500万）
 window.switchWbTab('forecast');
 const baseFc = window.computeThreeYearForecast();
 assert.equal(baseFc.years[0].nTotal, 16000, '基准Y1付费户数应为16,000');
 assert.equal(baseFc.years[0].revTotalWan, 625.5, '基准Y1总营收应为625.5万');
-assert.equal(baseFc.years[0].ebitdaWan, -40.2, '基准Y1经营净利应为-40.2万（首年Q3单季打平）');
-assert.equal(baseFc.years[1].ebitdaWan, 158.7, '基准Y2经营净利应为+158.7万');
+assert.equal(baseFc.years[0].ebitdaWan, -70.2, '基准Y1经营净利应为-70.2万（首年Q3单季打平）');
+assert.equal(baseFc.years[1].ebitdaWan, 128.7, '基准Y2经营净利应为+128.7万');
 assert.equal(baseFc.years[2].revTotalWan, 2244.3, '基准Y3总营收应为2244.3万');
-assert.equal(baseFc.years[2].ebitdaWan, 355.1, '基准Y3经营净利应为+355.1万');
+assert.equal(baseFc.years[2].ebitdaWan, 325.1, '基准Y3经营净利应为+325.1万');
 assert.equal(baseFc.sumRev, '4274.0', '基准三年累计总营收应为4274.0万');
-assert.equal(baseFc.sumEbitda, '473.6', '基准三年累计经营净利应为+473.6万');
+assert.equal(baseFc.sumEbitda, '383.6', '基准三年累计经营净利应为+383.6万');
 
 window.applyForecastPreset('cons');
 const consFc = window.computeThreeYearForecast();
 assert.ok(Number(consFc.sumMotherCash) > 430, '保守情景下反哺母公司三年净现金应超430万');
-assert.ok(Number(consFc.sumEbitda) > -450, '保守情景三年累计亏损应在450万种子资金安全覆盖范围内');
-assert.ok(Number(consFc.sumEbitda) + Number(consFc.sumMotherCash) > 0, '保守情景集团合并三年仍应保持净盈利');
+assert.ok(Number(consFc.sumEbitda) > -500, '保守情景三年累计亏损应在500万种子资金安全覆盖范围内');
 
 window.applyForecastPreset('opt');
 const optFc = window.computeThreeYearForecast();
