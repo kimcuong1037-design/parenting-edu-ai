@@ -1711,6 +1711,208 @@ button {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ================= 名师专属 Skill 插件条、公开课与 Pro 尊享卡样式 ================= */
+.skill-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skill-bar-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.skill-strip {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 1px 3px;
+}
+.skill-strip::-webkit-scrollbar {
+  height: 0;
+}
+
+.skill-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(31, 77, 58, 0.12);
+  font-size: 11.2px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.skill-chip:hover {
+  border-color: rgba(31, 77, 58, 0.35);
+  color: var(--brand-forest);
+}
+
+.skill-chip.active {
+  background: linear-gradient(135deg, #1E4B38 0%, #2C644D 100%);
+  color: #FFFDF8;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(30, 75, 56, 0.22);
+}
+
+.skill-chip.pro-locked {
+  background: linear-gradient(135deg, #FDF9EE 0%, #FAF1DB 100%);
+  border-color: rgba(194, 145, 64, 0.32);
+  color: #7D551A;
+}
+
+.skill-chip.pro-locked.active {
+  background: linear-gradient(135deg, #7A541C 0%, #A9772E 100%);
+  color: #FFFDF8;
+  border-color: transparent;
+}
+
+.skill-method-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #FBF5E6 0%, #F4ECDA 100%);
+  border: 1px solid rgba(194, 145, 64, 0.26);
+  font-size: 11px;
+  color: #6B4914;
+}
+
+.skill-shop-card {
+  background: #FFFFFF;
+  border-radius: 17px;
+  padding: 13px 14px;
+  border: 1px solid rgba(31, 77, 58, 0.08);
+  box-shadow: 0 4px 14px rgba(24, 52, 39, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-shop-card.mounted {
+  border-color: rgba(31, 77, 58, 0.34);
+  background: linear-gradient(180deg, #F7FBF8 0%, #FFFFFF 100%);
+}
+
+/* 常规更新公开课杂志卡片 */
+.oc-filter-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.oc-filter-row::-webkit-scrollbar { height: 0; }
+
+.oc-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 77, 58, 0.08);
+  box-shadow: 0 5px 16px rgba(24, 52, 39, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.oc-cover {
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #1B4634 0%, #2C634C 68%, #3B775E 100%);
+  color: #F8F5EE;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oc-cover.live {
+  background: linear-gradient(135deg, #5C351E 0%, #8E5128 65%, #B86B35 100%);
+}
+
+.oc-cover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  opacity: 0.92;
+}
+
+.oc-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: #FFFDF8;
+}
+
+.oc-body {
+  padding: 11px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+.oc-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: 11px;
+  background: #EAF8EF;
+  color: #078A45;
+  font-size: 11.2px;
+  font-weight: 700;
+}
+.oc-share-btn:hover {
+  background: #DCF3E5;
+}
+
+.oc-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: 11px;
+  background: var(--brand-forest);
+  color: #FFF;
+  font-size: 11.2px;
+  font-weight: 700;
+}
+
+/* Pro 黑金尊享视觉卡 */
+.vip-pro-card {
+  background: linear-gradient(135deg, #172721 0%, #243C32 52%, #3D311B 100%);
+  color: #FAF6EC;
+  border-radius: 20px;
+  padding: 16px 17px;
+  border: 1px solid rgba(235, 209, 158, 0.35);
+  box-shadow: 0 12px 28px rgba(18, 32, 26, 0.2);
+}
+
+.plan-tile.pro-tile.selected {
+  background: linear-gradient(180deg, #FDF8EA 0%, #F7EBD0 100%);
+  border-color: #C29140;
+  box-shadow: 0 6px 16px rgba(194, 145, 64, 0.16);
+}
+
 @media (max-width: 1180px) {
   .studio-workspace {
     grid-template-columns: 1fr;

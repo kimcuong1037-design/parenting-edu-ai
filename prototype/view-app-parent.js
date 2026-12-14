@@ -1,7 +1,8 @@
-/* 视角二：独立原生 App 家长端 — 沉浸式 iOS 产品级界面（强推送 + 拟真语音陪练剧场 + 30秒复盘 + 关系温度曲线周报） */
+/* 视角二：独立原生 App 家长端 — 沉浸式 iOS 产品级界面（强推送 + 名师 Skill 陪练剧场 + 公开课工坊 + 30秒复盘 + 关系温度周报） */
 window.renderAppParentView = function () {
   const s = window.STATE;
   const fam = window.getCurrentFamily();
+  const activeSkill = window.getActiveSkill();
   const ico = window.ICO;
   const scenarios = fam.roleplayScenarios;
   const safeScenarioIdx = Math.min(s.roleplayIdx, scenarios.length - 1);
@@ -13,17 +14,21 @@ window.renderAppParentView = function () {
     ? s.teenTranslatedList.filter(n => !n.readByParent)
     : [];
 
+  const isPro = s.memberTier === 'pro';
   let bodyHtml = '';
 
   if (s.appTab === 'workbench') {
     bodyHtml = `
-      <!-- 顶部温暖问候与家庭温度概览卡 -->
-      <div class="vip-luxury-card" style="padding:15px 16px;background:linear-gradient(135deg,#1D4B38 0%,#2E654E 65%,#3E7A60 100%);">
+      <!-- 顶部温暖问候与家庭温度概览卡（Pro 自动切换深黑金尊享质感） -->
+      <div class="${isPro ? 'vip-pro-card' : 'vip-luxury-card'}" style="padding:14px 16px;${isPro ? '' : 'background:linear-gradient(135deg,#1D4B38 0%,#2E654E 65%,#3E7A60 100%);'}">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <div style="display:flex;align-items:center;gap:9px;">
-            <img src="assets/coach-avatar.jpg" alt="知行教练" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.45);">
+            <img src="assets/coach-avatar.jpg" alt="知行教练" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(235,209,158,0.6);">
             <div>
-              <div style="font-size:14px;font-weight:700;color:#FFFDF8;">${fam.childName}的成长实战舱</div>
+              <div style="font-size:14px;font-weight:700;color:#FFFDF8;display:flex;align-items:center;gap:5px;">
+                <span>${fam.childName}的成长实战舱</span>
+                ${isPro ? '<span class="vip-gold-badge" style="padding:1px 6px;font-size:9.5px;">PRO</span>' : ''}
+              </div>
               <div style="font-size:11px;color:rgba(246,239,226,0.78);">${fam.childAge}岁${fam.grade} · ${fam.primaryParent} & ${fam.partnerParent}</div>
             </div>
           </div>
@@ -34,10 +39,10 @@ window.renderAppParentView = function () {
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid rgba(255,255,255,0.12);font-size:11px;color:rgba(246,239,226,0.86);">
           <span style="display:inline-flex;align-items:center;gap:4px;">
-            ${ico.svg('crown', 12)} ${s.isMember ? '年度家庭会员已生效' : '体验版 · 微信端可开通年卡'}
+            ${ico.svg('crown', 12)} ${isPro ? '家庭 Pro 尊享 · 全名师 Skill' : (s.isMember ? '标准家庭年卡已生效' : '体验版 · 微信端可开通')}
           </span>
           <span style="display:inline-flex;align-items:center;gap:4px;">
-            ${ico.svg('headphones', 12)} 语音陪练余 ${s.voiceQuotaLeft} / ${s.voiceQuotaTotal} 次
+            ${ico.svg('headphones', 12)} 语音余 ${s.voiceQuotaLeft} / ${s.voiceQuotaTotal} 次
           </span>
         </div>
       </div>
@@ -57,6 +62,33 @@ window.renderAppParentView = function () {
         </div>
       ` : ''}
 
+      <!-- 名师 Skill 实时挂载条 -->
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-hd">
+          <span style="display:inline-flex;align-items:center;gap:5px;">
+            <span style="color:var(--brand-forest);">${ico.svg('puzzle', 13)}</span>
+            <span>陪练挂载专家 Skill</span>
+          </span>
+          <button class="swap-btn" onclick="window.switchAppTab('explore')">
+            <span>Skill 工坊</span>
+            ${ico.svg('chevronRight', 12)}
+          </button>
+        </div>
+        <div class="skill-strip">
+          ${window.EXPERT_SKILLS.map(sk => {
+            const unlocked = window.isSkillUnlocked(sk.id);
+            const active = s.activeSkillId === sk.id;
+            return `
+              <button class="skill-chip ${active ? 'active' : ''} ${!unlocked ? 'pro-locked' : ''}" onclick="window.selectExpertSkill('${sk.id}')">
+                ${sk.id === 'base_coach' ? ico.svg('leaf', 12) : ico.svg(unlocked ? 'award' : 'crown', 12)}
+                <span>${sk.shortName}</span>
+                ${!unlocked ? '<span style="font-size:9.5px;opacity:0.85;">Pro</span>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
       <!-- iOS 分段切换：行前语音陪练 vs 事后 30 秒复盘 -->
       <div class="segmented-control">
         <button class="seg-btn ${s.appEntryMode === 'roleplay' ? 'active' : ''}" onclick="window.setAppEntryMode('roleplay')">
@@ -74,7 +106,7 @@ window.renderAppParentView = function () {
         <div class="p-card" style="padding:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:9px;">
             <span style="font-size:13px;font-weight:700;color:var(--text-primary);">拟真对话预演</span>
-            <span class="pill forest">本月剩余 ${s.voiceQuotaLeft} / ${s.voiceQuotaTotal} 次</span>
+            <span class="pill ${isPro ? 'gold' : 'forest'}">本月余 ${s.voiceQuotaLeft} / ${s.voiceQuotaTotal} 次</span>
           </div>
 
           ${scenarios.length > 1 ? `
@@ -115,10 +147,11 @@ window.renderAppParentView = function () {
               ${curOpt.kidReply}
             </div>
 
-            <!-- 教练实时耳语 -->
+            <!-- 教练实时耳语（叠加当前挂载名师 Skill 专属视角） -->
             <div class="coach-whisper">
-              <strong>教练耳语 · ${curOpt.coachScore}</strong><br>
+              <strong>${activeSkill.id === 'base_coach' ? '教练耳语' : activeSkill.shortName + ' · 专家点评'} · ${curOpt.coachScore}</strong><br>
               ${curOpt.coachTip}
+              ${activeSkill.id !== 'base_coach' ? `<div style="margin-top:5px;padding-top:5px;border-top:1px dashed rgba(31,77,58,0.18);color:#6B4914;font-weight:600;">${activeSkill.roleplayBoost}</div>` : ''}
             </div>
           </div>
 
@@ -176,6 +209,97 @@ window.renderAppParentView = function () {
         </div>
       `}
     `;
+  } else if (s.appTab === 'explore') {
+    bodyHtml = `
+      <div class="segmented-control">
+        <button class="seg-btn ${s.appExploreSub === 'skills' ? 'active' : ''}" onclick="window.setAppExploreSub('skills')">
+          ${ico.svg('puzzle', 14)}
+          <span>名师 Skill 工坊</span>
+        </button>
+        <button class="seg-btn ${s.appExploreSub === 'openclass' ? 'active' : ''}" onclick="window.setAppExploreSub('openclass')">
+          ${ico.svg('video', 14)}
+          <span>每周公开课</span>
+        </button>
+      </div>
+
+      ${s.appExploreSub === 'skills' ? `
+        <div class="vip-pro-card" style="padding:13px 15px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <span class="vip-gold-badge">${ico.svg('award', 11)} 兴智专家 AI Skill 生态</span>
+            <span style="font-size:10.5px;color:var(--brand-gold-light);">${isPro ? 'Pro 全量已解锁' : '支持单购或 Pro 全包'}</span>
+          </div>
+          <div style="font-size:12px;color:rgba(248,244,235,0.88);line-height:1.52;">
+            联合清华/北大积极心理学、哈佛发展心理学等顶尖专家授权共创，<strong>每次订阅与调用均向专家透明分润</strong>，让大师方法论 24 小时常驻你家。
+          </div>
+        </div>
+
+        ${window.EXPERT_SKILLS.filter(k => k.id !== 'base_coach').map(sk => {
+          const unlocked = window.isSkillUnlocked(sk.id);
+          const mounted = s.activeSkillId === sk.id;
+          return `
+            <div class="skill-shop-card ${mounted ? 'mounted' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <div style="font-size:13px;font-weight:800;color:var(--text-primary);">${sk.name}</div>
+                  <div style="font-size:10.8px;color:var(--text-muted);margin-top:2px;">${sk.expert}</div>
+                </div>
+                <span class="pill ${unlocked ? 'wx' : 'gold'}" style="flex-shrink:0;">
+                  ${unlocked ? (isPro ? 'Pro 免费' : '已购') : `¥${sk.priceYear}/年`}
+                </span>
+              </div>
+              <div style="font-size:11.6px;color:var(--text-secondary);line-height:1.5;">${sk.tagline}</div>
+              <div style="font-size:10.8px;color:var(--brand-forest);background:var(--brand-mist);padding:6px 9px;border-radius:10px;">
+                <strong>核心框架：</strong>${sk.methodology}
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;">
+                <span style="font-size:10.5px;color:var(--brand-sage);font-weight:600;">${sk.revShareText}</span>
+                ${unlocked
+                  ? `<button class="copy-mini-btn" onclick="window.selectExpertSkill('${sk.id}');window.switchAppTab('workbench');">${mounted ? '已挂载 · 去陪练' : '立即挂载陪练'}</button>`
+                  : `<button class="copy-mini-btn" style="background:#FDF5E3;color:#855712;" onclick="window.openSkillUnlockModal('${sk.id}')">单购 ¥${sk.priceYear} / 升 Pro</button>`}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      ` : `
+        <div class="p-card soft-forest" style="padding:11px 13px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+            <strong style="font-size:12.5px;color:var(--brand-forest);">每周二 / 五常规更新实战公开课</strong>
+            <span class="pill wx">转群扩散</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-secondary);">免费观看专家 15 分钟精讲，一键转发家长微信群分享好方法，看完直接进入对应 AI 陪练场景。</div>
+        </div>
+
+        ${window.OPEN_CLASSES.map(oc => {
+          const reserved = s.reservedLives.includes(oc.id);
+          return `
+            <div class="oc-card">
+              <div class="oc-cover ${oc.isLive ? 'live' : ''}">
+                <div class="oc-cover-top">
+                  <span style="font-weight:700;">${oc.issue}</span>
+                  <span style="background:rgba(255,255,255,0.18);padding:2px 8px;border-radius:999px;">${oc.freeBadge}</span>
+                </div>
+                <div class="oc-title">${oc.title}</div>
+                <div style="font-size:11px;opacity:0.84;">${oc.speaker}</div>
+              </div>
+              <div class="oc-body">
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);">
+                  <span>${oc.duration} · ${oc.viewers}</span>
+                  <span style="color:var(--brand-sage);font-weight:600;">${oc.shares}</span>
+                </div>
+                <div class="oc-actions">
+                  <button class="oc-share-btn" onclick="window.shareOpenClassToWechat('${oc.id}')">
+                    ${ico.svg('wechat', 14)} <span>转微信群</span>
+                  </button>
+                  <button class="oc-play-btn" onclick="${oc.isLive ? `window.toggleReserveLive('${oc.id}')` : `window.openClassDetailModal('${oc.id}')`}">
+                    ${ico.svg(oc.isLive ? 'bell' : 'play', 13)} <span>${oc.isLive ? (reserved ? '已预约' : '预约直播') : '学习 + 陪练'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `}
+    `;
   } else if (s.appTab === 'family') {
     bodyHtml = `
       <!-- 动态家庭成长画像 -->
@@ -204,13 +328,13 @@ window.renderAppParentView = function () {
         </div>
       </div>
 
-      <!-- 双家长共育协同卡 -->
+      <!-- 双家长 / 全家庭共育协同卡 -->
       <div class="p-card soft-forest">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
           <span style="font-size:13.5px;font-weight:700;color:var(--brand-forest);display:inline-flex;align-items:center;gap:6px;">
-            ${ico.svg('users', 16)} 父母双亲共育
+            ${ico.svg('users', 16)} ${isPro ? '全家庭共育席位（最多 4 人）' : '父母双亲共育（2 人）'}
           </span>
-          <span class="pill wx">已绑定双账号</span>
+          <span class="pill ${isPro ? 'gold' : 'wx'}">${isPro ? 'Pro 支持祖辈/多孩' : '已绑定双账号'}</span>
         </div>
 
         <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,0.88);border-radius:14px;margin-bottom:9px;">
@@ -278,7 +402,6 @@ window.renderAppParentView = function () {
           </span>
         </div>
 
-        <!-- 平滑回暖曲线 SVG -->
         <svg viewBox="0 0 300 66" style="width:100%;height:62px;display:block;margin:2px 0 6px;" aria-label="四周关系升温曲线">
           <defs>
             <linearGradient id="tempArea" x1="0" y1="0" x2="0" y2="1">
@@ -301,7 +424,6 @@ window.renderAppParentView = function () {
         <div style="font-size:11.8px;opacity:0.9;">家里的火药味明显淡了下来，${fam.childName}开始愿意接话了。</div>
       </div>
 
-      <!-- 三枚轻盈正向数据卡 -->
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
         <div class="p-card" style="text-align:center;padding:12px 6px;">
           <div style="font-size:20px;font-weight:800;color:var(--brand-forest);">${s.calmCountWeek} 次</div>
@@ -317,10 +439,12 @@ window.renderAppParentView = function () {
         </div>
       </div>
 
-      <!-- 本周真实改变高光 -->
       <div class="p-card">
-        <div style="font-size:13.5px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px;color:var(--text-primary);">
-          <span style="color:var(--brand-forest);">${ico.svg('leaf', 15)}</span> 本周真实改变高光
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:6px;color:var(--text-primary);">
+            <span style="color:var(--brand-forest);">${ico.svg('leaf', 15)}</span> 本周真实改变高光
+          </div>
+          ${isPro ? '<span class="pill gold">Pro 专家深度月报</span>' : ''}
         </div>
         <div style="display:flex;flex-direction:column;gap:9px;font-size:12px;">
           <div style="padding:11px 12px;background:#EEF6F1;border-radius:14px;line-height:1.52;">
@@ -350,6 +474,7 @@ window.renderAppParentView = function () {
       <div class="app-navbar">
         <div class="app-nav-title">
           <span>知行家</span>
+          ${isPro ? '<span class="pill gold" style="font-size:9.5px;padding:2px 6px;">Pro</span>' : ''}
         </div>
         <span class="app-nav-chip">
           ${ico.svg('leaf', 12)} ${fam.childName} · ${fam.childAge}岁
@@ -377,15 +502,19 @@ window.renderAppParentView = function () {
       <div class="phone-bottom-wrap">
         <nav class="phone-tabbar">
           <button class="tab-item ${s.appTab === 'workbench' ? 'active' : ''}" onclick="window.switchAppTab('workbench')">
-            <span class="tab-ico">${ico.svg('headphones', 19)}</span>
+            <span class="tab-ico">${ico.svg('headphones', 18)}</span>
             <span>实战舱</span>
           </button>
+          <button class="tab-item ${s.appTab === 'explore' ? 'active' : ''}" onclick="window.switchAppTab('explore')">
+            <span class="tab-ico">${ico.svg(s.appTab === 'explore' ? 'videoFill' : 'video', 18)}</span>
+            <span>Skill/课</span>
+          </button>
           <button class="tab-item ${s.appTab === 'family' ? 'active' : ''}" onclick="window.switchAppTab('family')">
-            <span class="tab-ico">${ico.svg(s.appTab === 'family' ? 'usersFill' : 'users', 19)}</span>
+            <span class="tab-ico">${ico.svg(s.appTab === 'family' ? 'usersFill' : 'users', 18)}</span>
             <span>共育档案</span>
           </button>
           <button class="tab-item ${s.appTab === 'report' ? 'active' : ''}" onclick="window.switchAppTab('report')">
-            <span class="tab-ico">${ico.svg(s.appTab === 'report' ? 'sunFill' : 'sun', 19)}</span>
+            <span class="tab-ico">${ico.svg(s.appTab === 'report' ? 'sunFill' : 'sun', 18)}</span>
             <span>关系周报</span>
           </button>
         </nav>

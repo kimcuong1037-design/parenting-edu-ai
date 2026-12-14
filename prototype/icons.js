@@ -86,7 +86,15 @@ window.ICO = {
       layers: '<path d="M12 3l8.5 4.5L12 12 3.5 7.5 12 3Z"/><path d="M3.5 12L12 16.5 20.5 12"/><path d="M3.5 16.5L12 21l8.5-4.5"/>',
       headphones: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="3.5" height="6" rx="1.5"/><rect x="17" y="13.5" width="3.5" height="6" rx="1.5"/>',
       feather: '<path d="M20 4c-3.5.5-7 2.5-9.5 5.5L5 19l9.5-5.5C17.5 11 19.5 7.5 20 4Z"/><path d="M5 19l9-9"/>',
-      alertCircle: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/>'
+      alertCircle: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/>',
+      play: '<polygon points="7 5 19 12 7 19 7 5" fill="currentColor" fill-opacity="0.18"/>',
+      video: '<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10l5-3v10l-5-3v-4Z"/>',
+      videoFill: '<rect x="3" y="6" width="13" height="12" rx="2.5" fill="currentColor" fill-opacity="0.18"/><path d="M16 10l5-3v10l-5-3v-4Z"/>',
+      share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1"/>',
+      award: '<circle cx="12" cy="8.5" r="5"/><path d="M8.5 13l-1.5 8 5-2.5 5 2.5-1.5-8"/>',
+      star: '<polygon points="12 3 14.9 8.8 21.2 9.7 16.6 14.1 17.7 20.4 12 17.4 6.3 20.4 7.4 14.1 2.8 9.7 9.1 8.8 12 3"/>',
+      starFill: '<polygon points="12 3 14.9 8.8 21.2 9.7 16.6 14.1 17.7 20.4 12 17.4 6.3 20.4 7.4 14.1 2.8 9.7 9.1 8.8 12 3" fill="currentColor" fill-opacity="0.22"/>',
+      puzzle: '<path d="M10 4a2 2 0 1 1 4 0h3a2 2 0 0 1 2 2v3a2 2 0 1 1 0 4v3a2 2 0 0 1-2 2h-3a2 2 0 1 0-4 0H7a2 2 0 0 1-2-2v-3a2 2 0 1 0 0-4V6a2 2 0 0 1 2-2h3Z"/>'
     };
     const body = paths[name] || paths.sparkles;
     return `<svg class="ico-svg ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;

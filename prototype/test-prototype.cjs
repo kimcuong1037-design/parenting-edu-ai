@@ -64,6 +64,21 @@ assert.equal(window.STATE.wxPromptBatch, 1);
 window.toggleWhyNotBad();
 assert.equal(window.STATE.wxShowBadScript, true);
 
+// 1.5 名师专属 AI Skill 动态切换与话术变化测试
+window.selectExpertSkill('harvard_brain');
+assert.equal(window.STATE.activeSkillId, 'harvard_brain');
+assert.ok(getEl('stage-center').innerHTML.includes('青春期脑科学视角'), '切换哈佛脑科学 Skill 后应即时切换专家方法论共情框架');
+assert.ok(getEl('stage-center').innerHTML.includes('多巴胺'), '切换哈佛脑科学 Skill 后应动态切换对应破冰话术');
+window.purchaseSingleSkill('harvard_brain');
+assert.ok(window.isSkillUnlocked('harvard_brain'), '单购 Skill 后应立即解锁');
+
+// 1.8 常规更新公开课与微信群裂变分享测试
+window.switchWxTab('openclass');
+assert.ok(getEl('stage-center').innerHTML.includes('知行公开课'), '微信端应展示常规更新公开课板块');
+window.shareOpenClassToWechat('oc_48');
+assert.equal(window.STATE.sharedClassCount, 1);
+window.closeModal();
+
 // 2. 伴侣共识卡转发与点亮协同测试 (决策3)
 window.switchWxTab('partner');
 assert.ok(getEl('stage-center').innerHTML.includes('父母统一战线卡'));
@@ -73,21 +88,40 @@ window.simulatePartnerAck();
 assert.equal(window.STATE.consensusAcked, true);
 assert.equal(window.STATE.relationshipTemp, 70);
 
-// 3. 微信端 ¥365 支付闭环测试 (决策1)
+// 3. 微信端双档家庭卡（¥365 标准卡 + ¥1,299 家庭 Pro）支付闭环测试
 window.switchWxTab('vip');
+window.selectVipPlan('year365');
 window.openWechatPayModal();
 assert.equal(getEl('modal-backdrop').hidden, false);
 assert.ok(getEl('modal-card').innerHTML.includes('365.00'));
-window.confirmWechatPayment('知行家 · 年度家庭会员 (双家长共享)');
+window.confirmWechatPayment('知行家 · 年度家庭标准会员 (双家长共享)', 'year365');
 assert.equal(window.STATE.isMember, true);
+assert.equal(window.STATE.memberTier, 'standard');
+assert.equal(window.STATE.voiceQuotaTotal, 12);
+
+// 体验升级家庭 Pro 尊享卡 (¥1,299/年)：语音升至 60次/月 + 全部名师 Skill 解锁 + 4人家庭席位
+window.selectVipPlan('pro1299');
+window.openWechatPayModal();
+assert.ok(getEl('modal-card').innerHTML.includes('1,299.00'));
+window.confirmWechatPayment('知行家 · 家庭 Pro 尊享年卡', 'pro1299');
+assert.equal(window.STATE.memberTier, 'pro');
+assert.equal(window.STATE.voiceQuotaTotal, 60);
+assert.equal(window.STATE.maxFamilyMembers, 4);
+assert.ok(window.isSkillUnlocked('peng_pospsych'), '开通家庭 Pro 后应自动解锁全部名师 Skill');
 assert.equal(getEl('modal-backdrop').hidden, true);
 
-// 4. 原生 App 家长端拟真语音连麦月度 12 次额度扣减测试 (决策5)
+// 4. 原生 App 家长端拟真语音陪练（Pro 60次/月额度扣减 + 名师 Skill 陪练耳语 + 工坊/公开课页）测试
 window.switchPerspective('app-parent');
-assert.ok(getEl('stage-center').innerHTML.includes('11 / 12 次'));
+assert.ok(getEl('stage-center').innerHTML.includes('59 / 60 次'));
+assert.ok(getEl('stage-center').innerHTML.includes('积极心理学 Skill 点评'), 'App 陪练耳语应融入当前挂载的名师 Skill 点评');
 window.consumeOneVoiceQuota();
-assert.equal(window.STATE.voiceQuotaLeft, 10);
-assert.ok(getEl('stage-center').innerHTML.includes('10 / 12 次'));
+assert.equal(window.STATE.voiceQuotaLeft, 58);
+assert.ok(getEl('stage-center').innerHTML.includes('58 / 60 次'));
+window.switchAppTab('explore');
+assert.ok(getEl('stage-center').innerHTML.includes('兴智专家 AI Skill 生态'));
+window.setAppExploreSub('openclass');
+assert.ok(getEl('stage-center').innerHTML.includes('每周二 / 五常规更新实战公开课'));
+window.switchAppTab('workbench');
 
 // 5. 30秒极简复盘与去考核化关系温度周报测试
 window.setAppEntryMode('debrief');
@@ -124,30 +158,33 @@ assert.equal(window.STATE.mentorConnected, true);
 
 window.switchWbTab('ue');
 assert.ok(getEl('stage-center').innerHTML.includes('¥289.8 (79.4%)'));
-assert.ok(getEl('stage-center').innerHTML.includes('18% CPS 佣金'));
+assert.ok(getEl('stage-center').innerHTML.includes('¥872.3 (67.2%)'));
+assert.ok(getEl('stage-center').innerHTML.includes('名师专属 AI Skill 分成'));
 
-// 7.5 校验三年营收预测动态沙盘与书面报告数值 100% 对齐（7人全资深AI-Native团队含GM 115万，首年OPEX ¥510万，种子资金基准 ¥500万）
+// 7.5 校验双档家庭卡(¥365+Pro¥1299)+名师Skill分润三年财务预测沙盘数值 100% 对齐
 window.switchWbTab('forecast');
 const baseFc = window.computeThreeYearForecast();
 assert.equal(baseFc.years[0].nTotal, 16000, '基准Y1付费户数应为16,000');
-assert.equal(baseFc.years[0].revTotalWan, 625.5, '基准Y1总营收应为625.5万');
-assert.equal(baseFc.years[0].ebitdaWan, -70.2, '基准Y1经营净利应为-70.2万（首年Q3单季打平）');
-assert.equal(baseFc.years[1].ebitdaWan, 128.7, '基准Y2经营净利应为+128.7万');
-assert.equal(baseFc.years[2].revTotalWan, 2244.3, '基准Y3总营收应为2244.3万');
-assert.equal(baseFc.years[2].ebitdaWan, 325.1, '基准Y3经营净利应为+325.1万');
-assert.equal(baseFc.sumRev, '4274.0', '基准三年累计总营收应为4274.0万');
-assert.equal(baseFc.sumEbitda, '383.6', '基准三年累计经营净利应为+383.6万');
+assert.equal(baseFc.years[0].revTotalWan, 830.1, '基准Y1总营收应为830.1万');
+assert.equal(baseFc.years[0].ebitdaWan, 59.1, '基准Y1引入Pro+Skill后应首年即盈利+59.1万');
+assert.equal(baseFc.years[1].ebitdaWan, 515.8, '基准Y2经营净利应为+515.8万');
+assert.equal(baseFc.years[2].revTotalWan, 3465.5, '基准Y3总营收应为3465.5万');
+assert.equal(baseFc.years[2].ebitdaWan, 1096.4, '基准Y3经营净利应为+1096.4万');
+assert.equal(baseFc.sumRev, '6312.6', '基准三年累计总营收应为6312.6万');
+assert.equal(baseFc.sumEbitda, '1671.3', '基准三年累计经营净利应为+1671.3万');
+assert.equal(baseFc.sumExpertRoyalty, '517.8', '基准三年实发名师Skill分润应为517.8万');
+assert.equal(baseFc.groupNet, '3222.9', '基准三年集团合并净收益应为+3222.9万');
 
 window.applyForecastPreset('cons');
 const consFc = window.computeThreeYearForecast();
-assert.ok(Number(consFc.sumMotherCash) > 430, '保守情景下反哺母公司三年净现金应超430万');
-assert.ok(Number(consFc.sumEbitda) > -500, '保守情景三年累计亏损应在500万种子资金安全覆盖范围内');
+assert.equal(consFc.sumRev, '2293.0', '保守情景三年累计营收应为2293.0万');
+assert.ok(Number(consFc.groupNet) > 300, '保守情景下集团合并依然净赚超300万');
 
 window.applyForecastPreset('opt');
 const optFc = window.computeThreeYearForecast();
-assert.ok(Number(optFc.sumRev) > 8000, '乐观情景三年累计营收应超8000万');
+assert.ok(Number(optFc.sumRev) > 14000, '乐观情景三年累计营收应破1.4亿');
 
-window.updateForecastParam('fcPrivConvPct', 8.0);
+window.updateForecastParam('fcProMixPct', 16);
 assert.equal(window.STATE.fcPreset, 'custom');
 
 // 8. 校验打包后的离线单文件 HTML 完整性（含插画 Base64 内联）

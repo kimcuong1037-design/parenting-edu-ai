@@ -229,29 +229,202 @@ window.FAMILIES = {
   }
 };
 
+/* ================= 名师专属 AI Skill 插件生态（与顶尖心理学专家授权共建 + 收益分成） ================= */
+window.EXPERT_SKILLS = [
+  {
+    id: 'base_coach',
+    shortName: '知行通用教练',
+    name: '知行实战通用教练（内置底座）',
+    expert: '兴智十年教研状态机底座',
+    institution: '兴智教研院 · 内置默认',
+    priceYear: 0,
+    revShareText: '自有核心底座',
+    color: '#1F4D3A',
+    badge: '默认已挂载',
+    tagline: '承接 9–18 岁全场景冲突急救、红绿灯话术与睡前 30 秒复盘',
+    methodology: '兴智四步实战状态机（接纳→降温→破冰→微约定）',
+    empathyPrefix: '',
+    scriptOverride: null,
+    roleplayBoost: '结合家庭画像即时判断对话情绪张力，给出温和守界反馈。'
+  },
+  {
+    id: 'peng_pospsych',
+    shortName: '彭教授·积极心理',
+    name: '积极心理学 · 抗逆力与内驱力 Skill',
+    expert: '彭凯平积极心理学范式（兴智特邀学术顾问 · 拟共创示例）',
+    institution: '清华心理学系 / 北大心理学系校友范式',
+    priceYear: 199,
+    revShareText: '专家分成 28% · Pro 全包',
+    color: '#255E47',
+    badge: '积极心理 Skill',
+    tagline: '专攻青春期厌学逃避、挫折崩溃与内在自驱力唤醒，把“逼学”变“福流体验”',
+    methodology: '积极心理学 PERMA 模型 × 心理韧性“看见优势”三步法',
+    empathyPrefix: '【积极心理学视角】孩子此刻说狠话并非真的摆烂，而是“心理能量耗竭后的自我保护”。先别纠正行为，先给他补充一点正向情绪储蓄：',
+    scriptOverride: {
+      voice: '“刚才妈妈急着收手机，忘了你白天上课也耗了一天电。咱们先暂停讲规则——你今天其实挺累的，这把打完自己出来喝杯热牛奶，明天咱再一起商量怎么让你玩得痛快又不耽误睡。”',
+      screenshot: '“看到你发这句，妈妈能感觉到你最近扛着挺大压力的。明天先不聊去不去学校，今晚允许自己彻底放空一晚，妈妈陪着你，咱们把心力养回来再说。”',
+      quick: '“刚刚咱俩都在消耗能量，先按个暂停键。其实妈妈知道你最近已经很努力在撑着了，餐桌上有切好的苹果，你随时出来拿，不翻旧账。”'
+    },
+    roleplayBoost: '【积极心理学 Skill 点评】用“看见微优势 + 正向情绪扩容”取代批评归因，快速激活孩子前额叶的内驱力回路。'
+  },
+  {
+    id: 'harvard_brain',
+    shortName: '哈佛·脑科学沟通',
+    name: '哈佛发展心理学 · 青春期脑科学 Skill',
+    expert: 'Harvard 发展心理学专家课题范式（国际学术拟共创示例）',
+    institution: 'Harvard 发展心理学前沿范式',
+    priceYear: 199,
+    revShareText: '专家分成 28% · Pro 全包',
+    color: '#8D5B2B',
+    badge: '脑科学 Skill',
+    tagline: '基于青春期前额叶尚未发育成熟与多巴胺奖赏机制，拆解手机成瘾、拖延与冲动顶嘴',
+    methodology: '前额叶-杏仁核双系统调控 × 自主契约降温模型',
+    empathyPrefix: '【青春期脑科学视角】10–18 岁孩子的大脑正处于“情绪油门（杏仁核）极敏、理性刹车（前额叶）晚熟”阶段，高冲突瞬间讲道理会被大脑判定为威胁攻击：',
+    scriptOverride: {
+      voice: '“打排位正分泌多巴胺时突然被打断，换谁都会炸毛。现在 22:30，大脑需要缓冲降档——22:45 这局打完你自己插客厅充电，今晚我绝不再敲第二次门。”',
+      screenshot: '“考完试羞耻感冲顶时，杏仁核会让人本能想逃跑。妈妈完全理解你此刻不想面对教室，今晚不提成绩，咱们先把神经系统松下来，明早起床再看状态。”',
+      quick: '“刚才争吵时咱俩杏仁核都过载了，至少需要 20 分钟皮质醇才能降下来。我先回屋冷静半小时，苹果放桌上了，咱们各自先给大脑降个温。”'
+    },
+    roleplayBoost: '【哈佛脑科学 Skill 点评】避开在孩子杏仁核劫持期进行说教，通过“给出确定性倒计时 + 交还微掌控权”平稳唤回前额叶理性协商。'
+  },
+  {
+    id: 'xz_couple',
+    shortName: '兴智·夫妻共育督导',
+    name: '兴智金牌督导 · 夫妻共育与系统破冰 Skill',
+    expert: '兴智首席家庭教育个案督导团（官方直营共创）',
+    institution: '兴智 10 万+ 真实个案督导提炼',
+    priceYear: 149,
+    revShareText: '督导团队分成 25% · Pro 全包',
+    color: '#5B4675',
+    badge: '金牌督导 Skill',
+    tagline: '专治“妈妈温和、爸爸一吼破功”、老人隔代插手与家庭三角拉扯僵局',
+    methodology: '家庭系统动力学 × 去指责化双亲同频协议',
+    empathyPrefix: '【兴智个案督导视角】在 10 万+ 家庭案例中，单一亲职的努力若被伴侣反手打断，孩子会陷入双重焦虑。先稳住亲子现场，再 15 秒拉齐伴侣防线：',
+    scriptOverride: {
+      voice: '“今晚妈妈和爸爸商量好了，不再轮流进屋催你。这局结束把手机放客厅，爸爸也不会再提刚才锁门的事，咱们一家人今天先好好睡觉。”',
+      screenshot: '“妈妈已和爸爸通过气，今晚谁都不会拿试卷和排名说事。你先安心洗个热水澡，什么时候想聊了我们都在客厅听你说。”',
+      quick: '“刚才吵架让你夹在爸妈中间也不好受。我们刚对齐好了，今晚谁都不翻旧账，切好的水果在客厅，你想吃随时出来。”'
+    },
+    roleplayBoost: '【兴智金牌督导 Skill 点评】同步检视夫妻教育口径与家庭边界三角，杜绝“一个唱红脸、一个唱白脸”引发的孩子对抗升级。'
+  }
+];
+
+/* ================= 常规更新公开课与微专题板块（双端粘性 + 微信群裂变传播引擎） ================= */
+window.OPEN_CLASSES = [
+  {
+    id: 'oc_48',
+    issue: '第 48 期 · 本周热播',
+    category: 'phone',
+    catLabel: '手机与学习',
+    title: '青春期前额叶还没长好：为什么晚十点硬抢手机越抢越叛逆？',
+    speaker: '哈佛发展心理学特邀课题组 · 脑科学实战公开课',
+    duration: '14 分钟精讲',
+    viewers: '12,840',
+    shares: '3,412 次转家长群',
+    freeBadge: '免费开放 · 可转微信群',
+    linkedSkillId: 'harvard_brain',
+    takeaways: [
+      '游戏排位中断会触发多巴胺骤降与杏仁核防御，强行夺机等于把孩子推向“权力斗争”。',
+      '用“确定性缓冲倒计时 + 客厅公开充电契约”替代临时突袭，冲突率直降 68%。',
+      '配套实操：听完可直接进入「周日晚谈手机约定」AI 语音陪练舱现场过招。'
+    ],
+    quote: '“管手机不是抢设备，而是帮孩子未成熟的前额叶搭一个可执行的外部脚手架。”'
+  },
+  {
+    id: 'oc_47',
+    issue: '第 47 期 · 积极心理',
+    category: 'teen',
+    catLabel: '青春期沟通',
+    title: '孩子说“学不动、没意思”？用积极心理三步法唤醒青春期内驱力',
+    speaker: '彭凯平积极心理学主题解读 · 兴智学术公开课',
+    duration: '16 分钟精讲',
+    viewers: '18,620',
+    shares: '5,190 次转家长群',
+    freeBadge: '免费开放 · 群友热转',
+    linkedSkillId: 'peng_pospsych',
+    takeaways: [
+      '区分“羞耻防御型摆烂”与真实能力不足：90% 考后狠话背后是怕让父母失望。',
+      '先做“微优势具象肯定”，帮孩子恢复掌控感，再一起拆解最小可行下一步。',
+      '搭配「彭教授积极心理 Skill」，日常冲突回复自动融入正向心理韧性引导。'
+    ],
+    quote: '“孩子的内驱力不是靠危机感逼出来的，而是在被看见、有胜任感的小瞬间里长出来的。”'
+  },
+  {
+    id: 'oc_46',
+    issue: '第 46 期 · 夫妻共育',
+    category: 'couple',
+    catLabel: '夫妻共育',
+    title: '妈妈辛苦稳住情绪、爸爸回家一吼破功？3 招让伴侣自动同频配合',
+    speaker: '兴智首席个案督导 林老师 · 家庭系统专题',
+    duration: '12 分钟精讲',
+    viewers: '9,430',
+    shares: '2,870 次转家长群',
+    freeBadge: '免费开放 · 夫妻必看',
+    linkedSkillId: 'xz_couple',
+    takeaways: [
+      '永远不要在刚吵完架时给伴侣转发 30 分钟育儿长视频——男性对说教式转发本能抗拒。',
+      '改用 15 秒可读完的《今晚父母配合要点卡》，只提 1 条底线和 1 个具体避雷动作。',
+      'Pro 家庭卡支持最多 4 位成员（含祖辈），同步化解隔代育儿分歧。'
+    ],
+    quote: '“统一战线不是要求爸爸变成心理专家，而是给他一张 15 秒看懂的今晚避雷小抄。”'
+  },
+  {
+    id: 'oc_45_live',
+    issue: '本周六 20:00 · 直播预约',
+    category: 'teen',
+    catLabel: '青春期沟通',
+    title: '期中滑坡后的黄金 48 小时：如何聊试卷不伤自尊还能制定补救计划？',
+    speaker: '兴智教研院 × 积极心理专家联袂直播',
+    duration: '45 分钟实战答疑',
+    viewers: '6,210 人已预约',
+    shares: 'Pro 享连麦答疑席位',
+    freeBadge: '直播免费 · Pro 连麦',
+    isLive: true,
+    linkedSkillId: 'peng_pospsych',
+    takeaways: [
+      '直播现场拆解 3 份真实初高中月考滑坡后的微信聊天记录，逐句示范破冰话术。',
+      '分享至家长微信群即可免费领取《期中沟通 10 句避雷与破冰话术卡》PDF。',
+      '家庭 Pro 会员尊享直播间优先上麦 1v1 情境点评席位。'
+    ],
+    quote: '“考后 48 小时父母的脸色，决定了孩子未来三个月是关门逃避还是主动求助。”'
+  }
+];
+
 /* 全局响应式运行状态 */
 function createInitialState() {
   return {
     perspective: 'wechat',        // 'wechat' | 'app-parent' | 'app-teen' | 'workbench'
     familyId: 'zixuan_14',        // 'zixuan_14' (14岁) | 'duoduo_10' (10岁)
-    storyStep: 1,                 // 1..5 路演导览步骤
+    storyStep: 1,                 // 1..6 路演导览步骤
     focusMode: false,             // 纯净产品沉浸预览模式（隐藏左右路演说明栏）
 
     // 微信端内部子页与交互状态
-    wxTab: 'firstaid',            // 'firstaid' | 'partner' | 'vip'
+    wxTab: 'firstaid',            // 'firstaid' | 'openclass' | 'partner' | 'vip'
     wxAidChannel: 'voice',        // 'voice' | 'screenshot' | 'quick'
     wxCalmDone: false,
     wxAidGenerated: true,
     wxShowBadScript: false,       // 避坑对比温和折叠，保持首屏呼吸感
     wxPromptBatch: 0,             // “换一换”快捷情境提问轮换
-    selectedPlan: 'year365',      // 'trial99' | 'month45' | 'year365'
+    selectedPlan: 'pro1299',      // 'trial99' | 'year365' | 'pro1299'
 
-    // 商业会员与双端权益状态
+    // 名师专属 Skill 插件状态
+    activeSkillId: 'base_coach',
+    unlockedSkills: ['base_coach'],
+    skillTrialUsed: {},           // 记录非 Pro 用户体验过的名师 Skill
+
+    // 常规更新公开课状态
+    openClassFilter: 'all',       // 'all' | 'phone' | 'teen' | 'couple'
+    reservedLives: [],
+    sharedClassCount: 0,
+
+    // 商业会员与双端权益状态（双档家庭卡：¥365标准 vs ¥1,299 Pro）
     isMember: false,
+    memberTier: 'free',           // 'free' | 'standard' | 'pro'
     memberPlanName: '免费体验态 (剩余1次急救体验)',
-    voiceQuotaTotal: 12,          // 决策5：高拟真语音连麦陪练每月合理上限 12 次
+    voiceQuotaTotal: 12,          // 标准年卡 12 次/月；Pro 尊享年卡 60 次/月
     voiceQuotaLeft: 11,
-    freeCrisisMentorLeft: 1,      // 决策4：每年1次免费真人导师30分钟危机应急连线
+    freeCrisisMentorLeft: 1,      // 标准 1 次/年；Pro 2 次/年
+    maxFamilyMembers: 2,          // 标准 2 位家长；Pro 4 位成员（含祖辈/多孩）
 
     // 轻量双亲协同状态 (决策3)
     partnerBound: true,
@@ -259,8 +432,9 @@ function createInitialState() {
     consensusAcked: false,
 
     // 原生App家长端内部子页与演练状态
-    appTab: 'workbench',          // 'workbench' | 'family' | 'report'
-    appEntryMode: 'roleplay',     // 'roleplay' (行前拟真陪练) | 'debrief' (事后30秒复盘) | 'firstaid' (突发急救)
+    appTab: 'workbench',          // 'workbench' | 'explore' | 'family' | 'report'
+    appExploreSub: 'skills',      // 'skills' | 'openclass'
+    appEntryMode: 'roleplay',     // 'roleplay' (行前拟真陪练) | 'debrief' (事后30秒复盘)
     showPushBanner: true,
     roleplayIdx: 0,
     selectedOptionIdx: 2,         // 默认展示一次过招效果，可点击任意选项实时重演
@@ -291,14 +465,15 @@ function createInitialState() {
     mentorConnected: false,
     wbTab: 'crisis',              // 'crisis' | 'ue' | 'forecast'
 
-    // 三年营收与损益动态测算沙盘参数 (默认对应基准情景 Base Case)
+    // 三年营收与损益动态测算沙盘参数 (默认对应基准情景 Base Case · 含双档会员与名师 Skill 分润)
     fcPreset: 'base',             // 'cons' | 'base' | 'opt' | 'custom'
     fcHistPoolWan: 20,            // 母公司可触达历史沉没池 (万户，分Y1 60% / Y2 40%盘活)
     fcFlowAnnualWan: 14.4,        // 母公司常态新增未转化流转池 (万户/年，Y1按2/3年接入计)
-    fcPrivConvPct: 6.6,           // 私域加权付费转化率 (%) -> 20*0.6*5.5% + 9.6*7.5% ≈ 13,800户
+    fcPrivConvPct: 6.6,           // 私域微信端加权付费转化率 (%)
     fcRenewalPct: 42,             // 首年到期续费率 R1 (%)
     fcCpsConvPct: 4.0,            // 会员年进阶高阶课转化率 (%)
-    fcPubScaleFactor: 1.0         // 公域与裂变放量系数 (保守0.35 / 基准1.0 / 乐观1.85)
+    fcPubScaleFactor: 1.0,        // 公域与裂变放量系数 (保守0.33 / 基准1.0 / 乐观1.85)
+    fcProMixPct: 12               // 首年家庭 Pro (¥1,299) 渗透率 (%)，Y2/Y3 随名师 Skill 扩充逐年 +4%
   };
 }
 
@@ -306,6 +481,16 @@ window.STATE = createInitialState();
 
 window.getCurrentFamily = function () {
   return window.FAMILIES[window.STATE.familyId];
+};
+
+window.getActiveSkill = function () {
+  return window.EXPERT_SKILLS.find(k => k.id === window.STATE.activeSkillId) || window.EXPERT_SKILLS[0];
+};
+
+window.isSkillUnlocked = function (skillId) {
+  if (skillId === 'base_coach') return true;
+  if (window.STATE.memberTier === 'pro') return true;
+  return window.STATE.unlockedSkills.includes(skillId);
 };
 
 window.resetPrototypeState = function () {
