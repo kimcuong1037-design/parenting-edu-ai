@@ -7,11 +7,11 @@ root = Path(__file__).resolve().parent
 dest = root.parent / "交付" / "知行家-AI亲子实战伴侣-全链路交互原型.html"
 
 def inline_css(match):
-    css_text = (root / match.group(1)).read_text(encoding="utf-8")
+    css_text = (root / match.group(1).split("?")[0]).read_text(encoding="utf-8")
     return f"<style>\n{css_text}\n</style>"
 
 def inline_js(match):
-    js_text = (root / match.group(1)).read_text(encoding="utf-8")
+    js_text = (root / match.group(1).split("?")[0]).read_text(encoding="utf-8")
     safe_js = re.sub(r"</script", r"<\\/script", js_text, flags=re.I)
     return f"<script>\n{safe_js}\n</script>"
 
